@@ -1,0 +1,28 @@
+
+@startuml
+class GestorConexion {
+    - conectada : boolean
+    - GestorConexion()
+    - Instancia
+    + getInstance() : GestorConexion {static}
+    + abrirConexion() : void
+    + ejecutarConsulta(consulta : String) : void
+    + ejecutarActualizacion(actualizacion : String) : void
+    + cerrarConexion() : void
+    + estaConectada() : boolean
+}
+
+class Instancia {
+    {static} - INSTANCE : GestorConexion
+}
+
+Main ..> GestorConexion : solicita instancia
+GestorConexion ..> Instancia : obtiene instancia unica
+
+note right of GestorConexion
+  Patron Singleton
+  Constructor privado
+  Una unica instancia
+  Estado sincronizado
+end note
+@enduml
