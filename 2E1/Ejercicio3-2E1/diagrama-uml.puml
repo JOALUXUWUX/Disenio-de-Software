@@ -1,0 +1,36 @@
+
+@startuml
+
+class RegistroEventos {
+    - NOMBRE_APLICACION : String {static, final}
+    - ARCHIVO : String {static, final}
+    - FORMATO : DateTimeFormatter {static, final}
+    - RegistroEventos()
+    + getInstance() : RegistroEventos {static}
+    + registrar(nivel : String, mensaje : String) : void
+    + info(mensaje : String) : void
+    + warning(mensaje : String) : void
+    + error(mensaje : String) : void
+}
+
+class Instancia {
+    {static} - INSTANCE : RegistroEventos
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+Main ..> RegistroEventos : solicita instancia
+RegistroEventos ..> Instancia : obtiene instancia unica
+
+note right of RegistroEventos
+  Aplicacion: RegistroEventos
+  Patron: Singleton
+  Constructor privado
+  Escritura sincronizada
+  Registro con fecha y hora
+  Almacenamiento en archivo
+end note
+
+@enduml
