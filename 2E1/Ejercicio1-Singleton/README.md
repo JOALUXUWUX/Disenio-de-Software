@@ -30,14 +30,17 @@ Método obtenerParametro(): permite consultar los valores almacenados utilizando
 
 La clase Main realiza las consultas y comprueba que dos variables obtengan la misma instancia.
 
-Sistema Funcionando:
-<img width="373" height="282" alt="image" src="https://github.com/user-attachments/assets/1db0e5a2-a2f9-40c0-9557-1b1acf079e7f" />
+Sistema Funcionando:<img width="373" height="282" alt="image" src="https://github.com/user-attachments/assets/4bd56899-2413-46ae-ad8d-84ef9fb8318f" />
 
-Diagramas UML:
-<img width="467" height="422" alt="ejercicio1-2e1" src="https://github.com/user-attachments/assets/f44cf881-1445-4a36-8370-68169c9d5d0f" />
+
+Diagramas UML:<img width="430" height="581" alt="image" src="https://github.com/user-attachments/assets/60ebb38b-2022-4fc1-8127-35b10fb9dac4" />
+<img width="467" height="422" alt="ejercicio1-2e1" src="https://github.com/user-attachments/assets/8fe7d5d8-9b63-41e1-a78b-0558bcff29c4" />
+
 
 Codigo Clave:
-main:<img width="853" height="495" alt="image" src="https://github.com/user-attachments/assets/696c4604-495f-475c-977e-02949875e6da" />
-configuracion:<img width="843" height="519" alt="image" src="https://github.com/user-attachments/assets/c36b263d-bab1-4f12-a173-5aaf6bae731e" />
-<img width="841" height="390" alt="image" src="https://github.com/user-attachments/assets/816fca43-93ef-4b36-8ea9-ef7440e214bc" />
-propiedades:<img width="461" height="153" alt="image" src="https://github.com/user-attachments/assets/aa77fbfa-4f23-4a8b-ae2f-df5b18a41879" />
+main:<img width="853" height="495" alt="image" src="https://github.com/user-attachments/assets/4d852390-7215-4a41-b3a9-616613b9f65c" />
+configuracion:<img width="843" height="519" alt="image" src="https://github.com/user-attachments/assets/6f9d9f98-bf2a-4115-a2f0-429109d7a5f9" />
+<img width="841" height="390" alt="image" src="https://github.com/user-attachments/assets/31963088-79a2-4990-8613-e2da0337c75a" />
+
+propiedades:<img width="461" height="153" alt="image" src="https://github.com/user-attachments/assets/8f42425f-e4c3-46fe-b7bc-38e87e8ed08a" />
+
