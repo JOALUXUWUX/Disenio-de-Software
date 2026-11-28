@@ -1,0 +1,27 @@
+
+@startuml
+
+class Configuracion {
+    - instancia : Configuracion {static}
+    - propiedades : Properties
+    - Configuracion()
+    + getInstance() : Configuracion {static}
+    + obtenerParametro(clave : String) : String
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+class Properties
+
+Main ..> Configuracion : solicita instancia
+Configuracion *-- Properties : contiene
+
+note right of Configuracion
+  Patrón Singleton
+  Una única instancia
+  Constructor privado
+end note
+
+@enduml
