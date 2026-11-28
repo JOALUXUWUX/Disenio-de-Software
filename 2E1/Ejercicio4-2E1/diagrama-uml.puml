@@ -1,0 +1,42 @@
+
+@startuml
+
+class CacheUsuarios {
+    - usuarios : Map<String, String>
+    - CacheUsuarios()
+    - Instancia
+    + getInstance() : CacheUsuarios {static}
+    + guardar(clave : String, usuario : String) : void
+    + obtener(clave : String) : String
+    + eliminar(clave : String) : void
+    + existe(clave : String) : boolean
+    + actualizar(clave : String, nuevoUsuario : String) : void
+    + cantidadUsuarios() : int
+}
+
+class Instancia {
+    {static} - INSTANCE : CacheUsuarios
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+Main ..> CacheUsuarios : solicita instancia
+CacheUsuarios ..> Instancia : obtiene instancia unica
+
+note right of CacheUsuarios
+  Aplicacion: CacheUsuarios
+  Patron: Singleton
+  Constructor privado
+  Inicializacion diferida
+  Datos encapsulados
+  Operaciones sincronizadas
+end note
+
+note bottom of CacheUsuarios
+  Almacenamiento interno:
+  HashMap<String, String>
+end note
+
+@enduml
