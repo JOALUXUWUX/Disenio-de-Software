@@ -1,0 +1,46 @@
+
+@startuml
+title Ejercicio 1 - Generador Básico de Documentos
+
+interface Documento {
+    +abrir(): void
+}
+
+class DocumentoTexto {
+    +abrir(): void
+}
+
+class DocumentoEnriquecido {
+    +abrir(): void
+}
+
+abstract class CreadorDocumento {
+    {abstract} +crearDocumento(): Documento
+    +abrirDocumento(): void
+}
+
+class CreadorTexto {
+    +crearDocumento(): Documento
+}
+
+class CreadorEnriquecido {
+    +crearDocumento(): Documento
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+Documento <|.. DocumentoTexto
+Documento <|.. DocumentoEnriquecido
+
+CreadorDocumento <|-- CreadorTexto
+CreadorDocumento <|-- CreadorEnriquecido
+
+CreadorDocumento ..> Documento : utiliza
+CreadorTexto ..> DocumentoTexto : crea
+CreadorEnriquecido ..> DocumentoEnriquecido : crea
+
+Main ..> CreadorDocumento : utiliza
+
+@enduml
