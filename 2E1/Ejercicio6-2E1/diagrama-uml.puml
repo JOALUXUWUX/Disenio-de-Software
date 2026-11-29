@@ -1,0 +1,41 @@
+
+@startuml
+
+class GestorTemas {
+    - temaActual : String
+    - colorFondo : String
+    - colorTexto : String
+    - GestorTemas()
+    - Instancia
+    + getInstance() : GestorTemas {static}
+    + cambiarTema() : void
+    + establecerTema(tema : String) : void
+    - actualizarColores() : void
+    + obtenerTema() : String
+    + obtenerColorFondo() : String
+    + obtenerColorTexto() : String
+    + mostrarConfiguracion() : void
+}
+
+class Instancia {
+    {static} - INSTANCE : GestorTemas
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+Main ..> GestorTemas : solicita instancia
+GestorTemas ..> Instancia : obtiene instancia unica
+
+note right of GestorTemas
+  Aplicacion: GestorTemas
+  Patron: Singleton
+  Constructor privado
+  Inicializacion diferida
+  Estado visual compartido
+  Colores encapsulados
+  Operaciones sincronizadas
+end note
+
+@enduml
