@@ -33,6 +33,7 @@ Para administrar el dispositivo se implementaron métodos que permiten enviar co
 Los métodos utilizan synchronized para coordinar el acceso concurrente al controlador y evitar que varias operaciones modifiquen su estado simultáneamente.
 
 Codigo Clave
+
 Sistema Funcionando:
 
 <img width="450" height="493" alt="image" src="https://github.com/user-attachments/assets/735ab243-4730-4248-bd23-53784caae474" /><img width="319" height="165" alt="image" src="https://github.com/user-attachments/assets/30dcfae3-de63-481c-b820-e8dd5a34c89a" />
