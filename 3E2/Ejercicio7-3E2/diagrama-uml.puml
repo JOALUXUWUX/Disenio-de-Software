@@ -1,0 +1,94 @@
+
+@startuml
+title Ejercicio 7 - Generador de Componentes de Interfaz Grafica
+
+interface ComponenteGrafico {
+    +renderizar(): void
+}
+
+interface Boton {
+    +hacerClic(): void
+}
+
+interface Etiqueta {
+    +setTexto(texto: String): void
+    +getTexto(): String
+}
+
+ComponenteGrafico <|-- Boton
+ComponenteGrafico <|-- Etiqueta
+
+class BotonEscritorio {
+    -ancho: int
+    -alto: int
+    +renderizar(): void
+    +hacerClic(): void
+}
+
+class EtiquetaEscritorio {
+    -ancho: int
+    -alto: int
+    -tamanoTexto: int
+    -texto: String
+    +renderizar(): void
+    +setTexto(texto: String): void
+    +getTexto(): String
+}
+
+class BotonMovil {
+    -ancho: int
+    -alto: int
+    +renderizar(): void
+    +hacerClic(): void
+}
+
+class EtiquetaMovil {
+    -ancho: int
+    -alto: int
+    -tamanoTexto: int
+    -texto: String
+    +renderizar(): void
+    +setTexto(texto: String): void
+    +getTexto(): String
+}
+
+Boton <|.. BotonEscritorio
+Etiqueta <|.. EtiquetaEscritorio
+Boton <|.. BotonMovil
+Etiqueta <|.. EtiquetaMovil
+
+abstract class CreadorInterfaz {
+    {abstract} #crearBoton(): Boton
+    {abstract} #crearEtiqueta(): Etiqueta
+    +obtenerBoton(): Boton
+    +obtenerEtiqueta(): Etiqueta
+    +mostrarInterfaz(): void
+}
+
+class CreadorEscritorio {
+    #crearBoton(): Boton
+    #crearEtiqueta(): Etiqueta
+}
+
+class CreadorMovil {
+    #crearBoton(): Boton
+    #crearEtiqueta(): Etiqueta
+}
+
+CreadorInterfaz <|-- CreadorEscritorio
+CreadorInterfaz <|-- CreadorMovil
+
+CreadorEscritorio ..> BotonEscritorio : crea
+CreadorEscritorio ..> EtiquetaEscritorio : crea
+CreadorMovil ..> BotonMovil : crea
+CreadorMovil ..> EtiquetaMovil : crea
+
+class Main {
+    +main(args: String[]): void
+}
+
+Main ..> CreadorInterfaz : selecciona
+Main ..> Boton : utiliza
+Main ..> Etiqueta : utiliza
+
+@enduml
