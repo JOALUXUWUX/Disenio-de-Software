@@ -31,9 +31,21 @@ Para registrar los mensajes se utiliza el método registrar(), que recibe el niv
 Las escrituras se realizan mediante el método synchronized, evitando que varias operaciones modifiquen el archivo simultáneamente.
 
 Código Clave:
-Sistema Funcionando:<img width="635" height="214" alt="image" src="https://github.com/user-attachments/assets/8fa15954-bfc4-4348-bbdc-7236f2655572" />
-Diagrama UML: <img width="549" height="507" alt="diagrama-uml" src="https://github.com/user-attachments/assets/c61959b3-e658-466f-bc9e-177c5ace34cb" />
-Main:<img width="788" height="445" alt="image" src="https://github.com/user-attachments/assets/d60d2c23-299a-4178-9e10-f86269dfabc2" />
-RegistroEventos:<img width="828" height="503" alt="image" src="https://github.com/user-attachments/assets/94a2dc8e-57a1-497e-8172-3e101b84b0fa" />
+
+Sistema Funcionando:
+
+<img width="635" height="214" alt="image" src="https://github.com/user-attachments/assets/8fa15954-bfc4-4348-bbdc-7236f2655572" />
+
+Diagrama UML:
+
+<img width="549" height="507" alt="diagrama-uml" src="https://github.com/user-attachments/assets/c61959b3-e658-466f-bc9e-177c5ace34cb" />
+
+Main:
+
+<img width="788" height="445" alt="image" src="https://github.com/user-attachments/assets/d60d2c23-299a-4178-9e10-f86269dfabc2" />
+
+RegistroEventos:
+
+<img width="828" height="503" alt="image" src="https://github.com/user-attachments/assets/94a2dc8e-57a1-497e-8172-3e101b84b0fa" />
 <img width="838" height="456" alt="image" src="https://github.com/user-attachments/assets/339e6bbf-e638-48de-86d3-b9c9579d6f29" />
 <img width="834" height="376" alt="image" src="https://github.com/user-attachments/assets/b7ab8a79-b698-4789-b951-3662d38ff1a5" />
