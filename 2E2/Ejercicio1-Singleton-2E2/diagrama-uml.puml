@@ -1,0 +1,51 @@
+
+@startuml
+
+class ConfiguracionBiblioteca {
+    - {static} INSTANCIA : ConfiguracionBiblioteca
+    - nombreBiblioteca : String
+    - maxLibrosPorSocio : int
+    - plazoDevolucion : int
+    - ConfiguracionBiblioteca()
+    + {static} getInstancia() : ConfiguracionBiblioteca
+    + getNombreBiblioteca() : String
+    + setNombreBiblioteca(nombre : String) : void
+    + getMaxLibrosPorSocio() : int
+    + setMaxLibrosPorSocio(cantidad : int) : void
+    + getPlazoDevolucion() : int
+    + setPlazoDevolucion(dias : int) : void
+    + mostrarConfiguracion() : void
+}
+
+class ModuloPrestamos {
+    - configuracion : ConfiguracionBiblioteca
+    + ModuloPrestamos()
+    + mostrarConfiguracion() : void
+    + modificarMaximoLibros(cantidad : int) : void
+}
+
+class ModuloConsultas {
+    - configuracion : ConfiguracionBiblioteca
+    + ModuloConsultas()
+    + mostrarConfiguracion() : void
+    + modificarPlazoDevolucion(dias : int) : void
+}
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+ModuloPrestamos --> ConfiguracionBiblioteca : utiliza
+ModuloConsultas --> ConfiguracionBiblioteca : utiliza
+Main ..> ModuloPrestamos : crea
+Main ..> ModuloConsultas : crea
+Main ..> ConfiguracionBiblioteca : verifica identidad
+
+note right of ConfiguracionBiblioteca
+    Patron: Singleton Eager
+    Constructor privado
+    Una unica instancia compartida
+    Validacion de atributos
+end note
+
+@enduml
