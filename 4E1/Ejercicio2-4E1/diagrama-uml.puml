@@ -1,0 +1,64 @@
+
+@startuml
+title Ejercicio 2 - Sincronizador de Interfaz para Reproductor Multimedia
+
+interface SujetoReproductor {
+    +registrarObservador(observador: ObservadorReproductor): void
+    +eliminarObservador(observador: ObservadorReproductor): void
+    +notificarObservadores(): void
+}
+
+interface ObservadorReproductor {
+    +actualizar(tituloCancion: String, estado: EstadoReproduccion): void
+}
+
+enum EstadoReproduccion {
+    REPRODUCIENDO
+    PAUSADO
+    DETENIDO
+}
+
+class MotorReproduccion {
+    -observadores: CopyOnWriteArrayList<ObservadorReproductor>
+    -tituloCancion: String
+    -estado: EstadoReproduccion
+    +MotorReproduccion()
+    +registrarObservador(observador: ObservadorReproductor): void
+    +eliminarObservador(observador: ObservadorReproductor): void
+    +notificarObservadores(): void
+    +cambiarCancion(titulo: String): void
+    +reproducir(): void
+    +pausar(): void
+    +detener(): void
+}
+
+class BarraControl {
+    +actualizar(tituloCancion: String, estado: EstadoReproduccion): void
+}
+
+class VentanaMiniatura {
+    +actualizar(tituloCancion: String, estado: EstadoReproduccion): void
+}
+
+class WidgetPrincipal {
+    +actualizar(tituloCancion: String, estado: EstadoReproduccion): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoReproductor <|.. MotorReproduccion
+ObservadorReproductor <|.. BarraControl
+ObservadorReproductor <|.. VentanaMiniatura
+ObservadorReproductor <|.. WidgetPrincipal
+
+MotorReproduccion "1" o-- "0..*" ObservadorReproductor : administra
+MotorReproduccion --> EstadoReproduccion : utiliza
+
+Main ..> MotorReproduccion : crea
+Main ..> BarraControl : crea
+Main ..> VentanaMiniatura : crea
+Main ..> WidgetPrincipal : crea
+
+@enduml
