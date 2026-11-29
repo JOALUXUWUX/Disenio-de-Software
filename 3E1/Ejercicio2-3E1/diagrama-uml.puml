@@ -1,0 +1,63 @@
+
+@startuml
+title Ejercicio 2 - Gestor de Conexiones a Bases de Datos
+
+interface ConexionBD {
+    +ejecutarConsultaPrueba(): void
+}
+
+class ConexionSQLite {
+    -nombreBaseDatos: String
+    +ConexionSQLite(nombreBaseDatos: String)
+    +ejecutarConsultaPrueba(): void
+}
+
+class ConexionPostgreSQL {
+    -servidor: String
+    -baseDatos: String
+    +ConexionPostgreSQL(servidor: String, baseDatos: String)
+    +ejecutarConsultaPrueba(): void
+}
+
+abstract class CreadorConexion {
+    {abstract} +crearConexion(): ConexionBD
+}
+
+class CreadorSQLite {
+    -nombreBaseDatos: String
+    +CreadorSQLite(nombreBaseDatos: String)
+    +crearConexion(): ConexionBD
+}
+
+class CreadorPostgreSQL {
+    -servidor: String
+    -baseDatos: String
+    +CreadorPostgreSQL(servidor: String, baseDatos: String)
+    +crearConexion(): ConexionBD
+}
+
+class GestorBaseDatos {
+    -conexion: ConexionBD
+    +GestorBaseDatos(conexion: ConexionBD)
+    +probarConexion(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ConexionBD <|.. ConexionSQLite
+ConexionBD <|.. ConexionPostgreSQL
+
+CreadorConexion <|-- CreadorSQLite
+CreadorConexion <|-- CreadorPostgreSQL
+
+CreadorSQLite ..> ConexionSQLite : crea
+CreadorPostgreSQL ..> ConexionPostgreSQL : crea
+
+CreadorConexion ..> ConexionBD : retorna
+GestorBaseDatos --> ConexionBD : utiliza
+Main ..> CreadorConexion : selecciona
+Main ..> GestorBaseDatos : configura
+
+@enduml
