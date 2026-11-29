@@ -1,0 +1,59 @@
+
+@startuml
+
+class PasarelaPago {
+    - PasarelaPago()
+    - Instancia
+    + getInstance() : PasarelaPago {static}
+    + realizarPago(cliente : String, monto : double) : boolean
+}
+
+class Instancia {
+    {static} - INSTANCE : PasarelaPago
+}
+
+class ServicioCompra {
+    - pasarela : PasarelaPago
+    + ServicioCompra(pasarela : PasarelaPago)
+    + comprar(cliente : String, monto : double) : void
+}
+
+class ProcesadorPedido {
+    - pasarela : PasarelaPago
+    + ProcesadorPedido(pasarela : PasarelaPago)
+    + procesarPedido(cliente : String, monto : double) : void
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+PasarelaPago ..> Instancia : obtiene instancia unica
+
+ServicioCompra --> PasarelaPago : dependencia inyectada
+ProcesadorPedido --> PasarelaPago : dependencia inyectada
+
+Main ..> PasarelaPago : obtiene instancia
+Main ..> ServicioCompra : crea e inyecta dependencia
+Main ..> ProcesadorPedido : crea e inyecta dependencia
+
+note right of PasarelaPago
+  Patron: Singleton
+  Constructor privado
+  Inicializacion diferida
+  Instancia unica
+end note
+
+note bottom of ServicioCompra
+  Recibe la pasarela
+  mediante constructor
+  No utiliza getInstance()
+end note
+
+note bottom of ProcesadorPedido
+  Recibe la pasarela
+  mediante constructor
+  No utiliza getInstance()
+end note
+
+@enduml
