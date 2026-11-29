@@ -41,6 +41,7 @@ ColaImpresion:<img width="733" height="606" alt="image" src="https://github.com/
 Documento:<img width="630" height="616" alt="image" src="https://github.com/user-attachments/assets/392761a4-b14f-42b8-9db4-2df8552ed98d" />
 
 Main:
+
 <img width="780" height="616" alt="image" src="https://github.com/user-attachments/assets/eed2c295-4266-4542-a11b-ac8f88161759" />
 
 <img width="730" height="471" alt="image" src="https://github.com/user-attachments/assets/a9bf2b4c-ae54-49dd-a264-69bbcd01d0a3" />
