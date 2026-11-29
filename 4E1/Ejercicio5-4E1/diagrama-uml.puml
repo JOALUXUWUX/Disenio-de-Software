@@ -1,0 +1,90 @@
+
+@startuml MonitorSensoresHumo
+title Monitor de Sensores de Humo - Patrón Observer
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ObservadorEmergencia {
+    +actualizar(evento: EventoEmergencia): void
+}
+
+interface SujetoSensor {
+    +registrarObservador(observador: ObservadorEmergencia): void
+    +eliminarObservador(observador: ObservadorEmergencia): void
+    +notificarObservadores(evento: EventoEmergencia): void
+}
+
+class EventoEmergencia {
+    -idSensor: String
+    -piso: int
+    -zona: String
+    -tipoEvento: String
+    -fechaHora: LocalDateTime
+    +getIdSensor(): String
+    +getPiso(): int
+    +getZona(): String
+    +getTipoEvento(): String
+    +getFechaHora(): LocalDateTime
+    +toString(): String
+}
+
+class SensorHumo {
+    -id: String
+    -piso: int
+    -zona: String
+    -observadores: CopyOnWriteArrayList
+    +SensorHumo(id: String, piso: int, zona: String)
+    +registrarObservador(observador: ObservadorEmergencia): void
+    +eliminarObservador(observador: ObservadorEmergencia): void
+    +notificarObservadores(evento: EventoEmergencia): void
+    +detectarHumo(): void
+    +getId(): String
+    +getPiso(): int
+    +getZona(): String
+}
+
+class CentralAlarmas {
+    +actualizar(evento: EventoEmergencia): void
+}
+
+class SistemaRociadores {
+    +actualizar(evento: EventoEmergencia): void
+}
+
+class ServicioConserjeria {
+    +actualizar(evento: EventoEmergencia): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoSensor <|.. SensorHumo
+
+ObservadorEmergencia <|.. CentralAlarmas
+ObservadorEmergencia <|.. SistemaRociadores
+ObservadorEmergencia <|.. ServicioConserjeria
+
+SensorHumo "1" o-- "0..*" ObservadorEmergencia : notifica
+SensorHumo ..> EventoEmergencia : genera
+ObservadorEmergencia ..> EventoEmergencia : recibe
+
+Main ..> SensorHumo : crea
+Main ..> CentralAlarmas : registra
+Main ..> SistemaRociadores : registra
+Main ..> ServicioConserjeria : registra
+
+note right of SensorHumo
+  Cada sensor mantiene su propia
+  lista de observadores.
+  Al detectar humo, genera un evento
+  y notifica a sus observadores.
+end note
+
+note bottom of ObservadorEmergencia
+  Se pueden agregar nuevos sistemas
+  de respuesta sin modificar SensorHumo.
+end note
+
+@enduml
