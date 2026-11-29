@@ -1,0 +1,97 @@
+@startuml
+title Ejercicio 9 - Motor Avanzado de Eventos (Observer)
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ObservadorEvento {
+    +recibirEvento(evento: Evento): void
+}
+
+class Evento {
+    -tipo: String
+    -payload: Map<String, Object>
+    -fecha: LocalDateTime
+    +Evento(tipo: String, payload: Map<String, Object>)
+    +getTipo(): String
+    +getPayload(): Map<String, Object>
+    +getFecha(): LocalDateTime
+    +toString(): String
+}
+
+class BusEventos {
+    -suscripciones: ConcurrentHashMap<String, CopyOnWriteArrayList<ObservadorEvento>>
+    -ejecutor: ExecutorService
+    +BusEventos()
+    +suscribir(tipoEvento: String, observador: ObservadorEvento): void
+    +cancelarSuscripcion(tipoEvento: String, observador: ObservadorEvento): void
+    +publicar(evento: Evento): void
+    +close(): void
+}
+
+class ServicioUsuarios {
+    -bus: BusEventos
+    +ServicioUsuarios(bus: BusEventos)
+    +registrarUsuario(id: int, nombre: String, correo: String): void
+}
+
+class ServicioPagos {
+    -bus: BusEventos
+    +ServicioPagos(bus: BusEventos)
+    +aprobarPago(idPago: int, idUsuario: int, monto: double): void
+}
+
+class ServicioNotificaciones {
+    +recibirEvento(evento: Evento): void
+}
+
+class ServicioAuditoria {
+    +recibirEvento(evento: Evento): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ObservadorEvento <|.. ServicioNotificaciones
+ObservadorEvento <|.. ServicioAuditoria
+
+BusEventos "1" o-- "0..*" ObservadorEvento : suscripciones por tipo
+BusEventos ..> Evento : distribuye
+ServicioUsuarios --> BusEventos : publica eventos
+ServicioPagos --> BusEventos : publica eventos
+
+ServicioNotificaciones ..> Evento : procesa
+ServicioAuditoria ..> Evento : registra
+
+Main ..> BusEventos : configura
+Main ..> ServicioUsuarios : utiliza
+Main ..> ServicioPagos : utiliza
+Main ..> ServicioNotificaciones : registra
+Main ..> ServicioAuditoria : registra
+
+note right of BusEventos
+  Centraliza las suscripciones.
+  Utiliza un diccionario indexado
+  por tipo de evento.
+  Ejecuta las notificaciones
+  mediante ExecutorService.
+  Captura excepciones individuales.
+end note
+
+note bottom of Evento
+  Contiene el tipo de evento,
+  el payload y la fecha.
+end note
+
+note bottom of ServicioNotificaciones
+  Observador concreto.
+  Simula notificaciones.
+end note
+
+note bottom of ServicioAuditoria
+  Observador concreto.
+  Registra los eventos recibidos.
+end note
+
+@enduml
