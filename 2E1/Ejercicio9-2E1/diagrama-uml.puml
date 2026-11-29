@@ -1,0 +1,68 @@
+
+@startuml
+
+class ColectorMetricas {
+    - CAPACIDAD_MAXIMA : int {static}
+    - contadores : ConcurrentHashMap
+    - cantidadesLatencia : ConcurrentHashMap
+    - totalesLatencia : ConcurrentHashMap
+    - historialLatencias : ConcurrentLinkedDeque
+    - ColectorMetricas()
+    + getInstance() : ColectorMetricas {static}
+    + incrementarContador(nombre : String, cantidad : long) : void
+    + registrarLatencia(componente : String, milisegundos : long) : void
+    + exportarResumen() : String
+}
+
+class Instancia {
+    {static} - INSTANCE : ColectorMetricas
+}
+
+class MedicionLatencia {
+    - componente : String
+    - milisegundos : long
+    + MedicionLatencia(componente : String, milisegundos : long)
+}
+
+interface Runnable
+
+class InterceptorRed {
+    - colector : ColectorMetricas
+    - nombre : String
+    + InterceptorRed(nombre : String)
+    + run() : void
+}
+
+class MonitorOperaciones {
+    - colector : ColectorMetricas
+    - nombre : String
+    + MonitorOperaciones(nombre : String)
+    + run() : void
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+ColectorMetricas ..> Instancia : obtiene instancia unica
+ColectorMetricas *-- MedicionLatencia : almacena
+
+InterceptorRed ..|> Runnable
+MonitorOperaciones ..|> Runnable
+
+InterceptorRed --> ColectorMetricas : registra metricas
+MonitorOperaciones --> ColectorMetricas : registra operaciones
+
+Main ..> ColectorMetricas : obtiene instancia
+Main ..> InterceptorRed : crea hilos
+Main ..> MonitorOperaciones : crea hilos
+
+note right of ColectorMetricas
+  Patron: Singleton Holder
+  Contadores: LongAdder
+  Mapas: ConcurrentHashMap
+  Historial limitado a 1000 mediciones
+  Exportacion de resumen consolidado
+end note
+
+@enduml
