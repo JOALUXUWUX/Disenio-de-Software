@@ -1,0 +1,120 @@
+
+@startuml
+title Ejercicio 10 - Sistema Empresarial de Emision de Comprobantes Fiscales
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "Productos" {
+    interface ComprobanteFiscal {
+        +getPais(): String
+        +getCodigoAutorizacion(): String
+        +getSelloDigital(): String
+        +getImporte(): BigDecimal
+        +mostrar(): void
+    }
+
+    class FacturaArgentina
+    class FacturaChile
+    class FacturaBrasil
+}
+
+package "Configuracion y seguridad" {
+    class ContextoFiscal {
+        -pais: String
+        -identificacionEmisor: String
+        -nombreEmisor: String
+        -identificacionReceptor: String
+        -nombreReceptor: String
+        -importe: BigDecimal
+        -moneda: String
+        -domicilioFiscal: String
+        -condicionFiscal: String
+        -actividadEconomica: String
+        -regimenFiscal: String
+    }
+
+    class ExcepcionFiscal
+    class GeneradorSeguridadFiscal {
+        +generar(contexto): DatosSeguridad
+    }
+}
+
+package "Validadores" {
+    interface ValidadorFiscal {
+        +validar(contexto): void
+    }
+
+    class ValidadorArgentina
+    class ValidadorChile
+    class ValidadorBrasil
+}
+
+package "Factorias" {
+    abstract class CreadorComprobante {
+        -validador: ValidadorFiscal
+        {abstract} #crearComprobante(contexto, seguridad): ComprobanteFiscal
+        +crearYValidar(contexto): ComprobanteFiscal
+    }
+
+    class CreadorArgentina
+    class CreadorChile
+    class CreadorBrasil
+    class RegistroCreadores {
+        -creadores: ConcurrentMap
+        +registrar(pais, creador): void
+        +obtener(pais): CreadorComprobante
+        +eliminar(pais): void
+    }
+}
+
+package "Gestion" {
+    class ServicioFiscal {
+        -registro: RegistroCreadores
+        +emitir(contexto): ComprobanteFiscal
+    }
+
+    class Main
+}
+
+ComprobanteFiscal <|.. FacturaArgentina
+ComprobanteFiscal <|.. FacturaChile
+ComprobanteFiscal <|.. FacturaBrasil
+
+ValidadorFiscal <|.. ValidadorArgentina
+ValidadorFiscal <|.. ValidadorChile
+ValidadorFiscal <|.. ValidadorBrasil
+
+CreadorComprobante <|-- CreadorArgentina
+CreadorComprobante <|-- CreadorChile
+CreadorComprobante <|-- CreadorBrasil
+
+CreadorArgentina ..> FacturaArgentina : crea
+CreadorChile ..> FacturaChile : crea
+CreadorBrasil ..> FacturaBrasil : crea
+
+CreadorComprobante --> ValidadorFiscal : valida con
+CreadorComprobante ..> GeneradorSeguridadFiscal : genera seguridad
+CreadorComprobante ..> ContextoFiscal : recibe
+
+FacturaArgentina --> ContextoFiscal
+FacturaChile --> ContextoFiscal
+FacturaBrasil --> ContextoFiscal
+
+ValidadorArgentina ..> ContextoFiscal
+ValidadorChile ..> ContextoFiscal
+ValidadorBrasil ..> ContextoFiscal
+
+RegistroCreadores o-- "0..*" CreadorComprobante : registra
+ServicioFiscal --> RegistroCreadores
+ServicioFiscal ..> ContextoFiscal
+ServicioFiscal ..> ComprobanteFiscal
+
+Main ..> ServicioFiscal
+Main ..> RegistroCreadores
+Main ..> ContextoFiscal
+
+GeneradorSeguridadFiscal ..> ContextoFiscal
+GeneradorSeguridadFiscal ..> ExcepcionFiscal
+
+@enduml
