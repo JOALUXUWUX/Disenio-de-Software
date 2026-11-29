@@ -1,0 +1,85 @@
+
+@startuml
+title Ejercicio 7 - Sistema de Suscripcion a Canales de Noticias
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface ObservadorNoticia {
+    +recibirNoticia(noticia: Noticia): void
+}
+
+enum CategoriaNoticia {
+    TECNOLOGIA
+    DEPORTES
+    ECONOMIA
+}
+
+class Noticia {
+    -titulo: String
+    -contenido: String
+    -categoria: CategoriaNoticia
+    -fechaPublicacion: LocalDateTime
+    +Noticia(titulo: String, contenido: String, categoria: CategoriaNoticia)
+    +getTitulo(): String
+    +getContenido(): String
+    +getCategoria(): CategoriaNoticia
+    +getFechaPublicacion(): LocalDateTime
+    +toString(): String
+}
+
+class SistemaPublicaciones {
+    -suscriptores: Map<CategoriaNoticia, CopyOnWriteArrayList<ObservadorNoticia>>
+    +SistemaPublicaciones()
+    +suscribir(categoria: CategoriaNoticia, observador: ObservadorNoticia): void
+    +cancelarSuscripcion(categoria: CategoriaNoticia, observador: ObservadorNoticia): void
+    +publicarNoticia(noticia: Noticia): void
+}
+
+class Usuario {
+    -nombre: String
+    -categoriasSuscritas: Set<CategoriaNoticia>
+    +Usuario(nombre: String)
+    +getNombre(): String
+    +suscribirse(sistema: SistemaPublicaciones, categoria: CategoriaNoticia): void
+    +cancelarSuscripcion(sistema: SistemaPublicaciones, categoria: CategoriaNoticia): void
+    +recibirNoticia(noticia: Noticia): void
+    +mostrarSuscripciones(): void
+}
+
+class Redactor {
+    -nombre: String
+    -sistema: SistemaPublicaciones
+    +Redactor(nombre: String, sistema: SistemaPublicaciones)
+    +publicar(titulo: String, contenido: String, categoria: CategoriaNoticia): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ObservadorNoticia <|.. Usuario
+
+SistemaPublicaciones "1" o-- "*" ObservadorNoticia : suscriptores por categoria
+Noticia --> CategoriaNoticia
+Redactor --> SistemaPublicaciones : publica noticias
+Redactor ..> Noticia : crea
+SistemaPublicaciones ..> Noticia : distribuye
+Usuario ..> SistemaPublicaciones : administra suscripciones
+Main ..> SistemaPublicaciones
+Main ..> Redactor
+Main ..> Usuario
+
+note right of SistemaPublicaciones
+  Mantiene listas independientes
+  de observadores por categoria.
+  Solo notifica a los suscriptores
+  del topico publicado.
+end note
+
+note bottom of Usuario
+  Un usuario puede suscribirse
+  a varias categorias.
+end note
+
+@enduml
