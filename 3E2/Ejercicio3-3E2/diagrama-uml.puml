@@ -1,0 +1,47 @@
+
+@startuml
+title Sistema de Alertas - Factory Method
+
+interface CanalAlerta {
+    +enviarAlerta(mensaje: String): void
+}
+
+class AlertaConsola {
+    +enviarAlerta(mensaje: String): void
+}
+
+class AlertaArchivo {
+    -archivo: Path
+    +enviarAlerta(mensaje: String): void
+}
+
+abstract class CreadorAlerta {
+    {abstract} +crearCanal(): CanalAlerta
+    +notificar(mensaje: String): void
+}
+
+class CreadorAlertaConsola {
+    +crearCanal(): CanalAlerta
+}
+
+class CreadorAlertaArchivo {
+    +crearCanal(): CanalAlerta
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+AlertaConsola ..|> CanalAlerta
+AlertaArchivo ..|> CanalAlerta
+
+CreadorAlertaConsola --|> CreadorAlerta
+CreadorAlertaArchivo --|> CreadorAlerta
+
+CreadorAlerta ..> CanalAlerta : crea y utiliza
+CreadorAlertaConsola ..> AlertaConsola : crea
+CreadorAlertaArchivo ..> AlertaArchivo : crea
+
+Main ..> CreadorAlerta : selecciona factoría
+
+@enduml
