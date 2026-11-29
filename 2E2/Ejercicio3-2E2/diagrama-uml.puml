@@ -1,0 +1,71 @@
+
+@startuml
+
+class Libro {
+    - codigo : String {final}
+    - titulo : String {final}
+    - autor : String {final}
+    - cantidadEjemplares : int
+    + Libro(codigo : String, titulo : String, autor : String, cantidadEjemplares : int)
+    + getCodigo() : String
+    + getTitulo() : String
+    + getAutor() : String
+    + getCantidadEjemplares() : int
+    + actualizarCantidad(cantidad : int) : void
+    + toString() : String
+}
+
+class CatalogoLibros {
+    - {static} instancia : CatalogoLibros
+    - libros : List<Libro> {final}
+    - CatalogoLibros()
+    + {static} getInstancia() : CatalogoLibros
+    + agregarLibro(codigo : String, titulo : String, autor : String, cantidad : int) : boolean
+    + obtenerTodosLosLibros() : List<Libro>
+    + buscarPorTitulo(titulo : String) : List<Libro>
+    + buscarPorAutor(autor : String) : List<Libro>
+    + actualizarCantidad(codigo : String, cantidad : int) : boolean
+}
+
+class PantallaPersonal {
+    - catalogo : CatalogoLibros
+    + PantallaPersonal()
+    + incorporarLibro(codigo : String, titulo : String, autor : String, cantidad : int) : void
+    + actualizarEjemplares(codigo : String, cantidad : int) : void
+    + mostrarCatalogo() : void
+}
+
+class PantallaConsulta {
+    - catalogo : CatalogoLibros
+    + PantallaConsulta()
+    + mostrarCatalogo() : void
+    + buscarPorTitulo(titulo : String) : void
+    + buscarPorAutor(autor : String) : void
+}
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+CatalogoLibros "1" *-- "0..*" Libro : administra
+
+PantallaPersonal --> CatalogoLibros : utiliza
+PantallaConsulta --> CatalogoLibros : utiliza
+
+Main ..> PantallaPersonal : crea
+Main ..> PantallaConsulta : crea
+
+note right of CatalogoLibros
+    Patron: Singleton Lazy
+    Constructor privado
+    Instancia unica compartida
+    Metodos sincronizados
+    Coleccion encapsulada
+end note
+
+note bottom of Libro
+    Codigo, titulo y autor inmutables
+    Cantidad de ejemplares actualizable
+end note
+
+@enduml
