@@ -1,0 +1,73 @@
+
+@startuml
+title Ejercicio 9 - Cola Compartida de Impresión Administrativa
+
+class Documento {
+    - id: int
+    - nombre: String
+    - sector: String
+    - cantidadPaginas: int
+    - fechaIngreso: LocalDateTime
+    + Documento(id, nombre, sector, cantidadPaginas)
+    + getId(): int
+    + getNombre(): String
+    + getSector(): String
+    + getCantidadPaginas(): int
+    + getFechaIngreso(): LocalDateTime
+    + toString(): String
+}
+
+class GestorImpresion {
+    - {static} INSTANCIA: GestorImpresion
+    - cola: Queue<Documento>
+    - procesados: List<Documento>
+    - identificadores: Set<Integer>
+    - finalizado: boolean
+    - GestorImpresion()
+    + {static} getInstancia(): GestorImpresion
+    + encolarDocumento(documento): void
+    + procesarDocumentos(): void
+    + finalizarEnvios(): void
+    + getCantidadEnCola(): int
+    + getCantidadProcesados(): int
+    + getInforme(): List<Documento>
+    + mostrarInforme(): void
+}
+
+class InstanciaHolder <<static>> {
+    - {static} INSTANCIA: GestorImpresion
+}
+
+class SectorHospital {
+    - nombreSector: String
+    - primerId: int
+    + SectorHospital(nombreSector, primerId)
+    + run(): void
+}
+
+class Main {
+    + {static} main(args): void
+}
+
+InstanciaHolder --> GestorImpresion : crea única instancia
+GestorImpresion "1" *-- "0..*" Documento : administra cola e informe
+SectorHospital ..|> Runnable
+SectorHospital --> GestorImpresion : obtiene Singleton
+SectorHospital ..> Documento : crea
+Main --> SectorHospital : ejecuta en 10 hilos
+Main --> GestorImpresion : inicia y finaliza impresión
+
+note right of GestorImpresion
+  Singleton Thread-Safe
+  Operaciones sincronizadas
+  Cola FIFO
+  Un único consumidor
+end note
+
+note bottom of Main
+  10 hilos
+  30 documentos
+  Cada documento se procesa una vez
+end note
+
+@enduml
