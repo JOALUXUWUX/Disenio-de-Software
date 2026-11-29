@@ -1,0 +1,54 @@
+
+@startuml
+title Ejercicio 3 - Sistema de Notificaciones
+
+interface Notificacion {
+    +enviar(mensaje: String): void
+}
+
+class NotificacionEmail {
+    +enviar(mensaje: String): void
+}
+
+class NotificacionSMS {
+    +enviar(mensaje: String): void
+}
+
+abstract class CreadorNotificacion {
+    {abstract} +crearNotificacion(): Notificacion
+}
+
+class CreadorEmail {
+    +crearNotificacion(): Notificacion
+}
+
+class CreadorSMS {
+    +crearNotificacion(): Notificacion
+}
+
+class ServicioNotificaciones {
+    -notificacion: Notificacion
+    +ServicioNotificaciones(notificacion: Notificacion)
+    +enviarNotificacion(mensaje: String): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+Notificacion <|.. NotificacionEmail
+Notificacion <|.. NotificacionSMS
+
+CreadorNotificacion <|-- CreadorEmail
+CreadorNotificacion <|-- CreadorSMS
+
+CreadorEmail ..> NotificacionEmail : crea
+CreadorSMS ..> NotificacionSMS : crea
+
+CreadorNotificacion ..> Notificacion : retorna
+ServicioNotificaciones --> Notificacion : utiliza
+
+Main ..> CreadorNotificacion : selecciona
+Main ..> ServicioNotificaciones : configura
+
+@enduml
