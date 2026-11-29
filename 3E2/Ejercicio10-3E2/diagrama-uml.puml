@@ -1,0 +1,131 @@
+
+@startuml sistema-titulos-propiedad-ejercicio10
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+title Sistema Empresarial de Emisión de Títulos de Propiedad
+
+package "Modelos" {
+  enum EstadoEmision {
+    PENDIENTE
+    VALIDANDO
+    EMITIDO
+    RECHAZADO
+    ERROR
+  }
+
+  class SolicitudTitulo {
+    - idSolicitud: String
+    - titular: String
+    - identificacion: String
+    - propiedad: String
+    - ubicacion: String
+    - jurisdiccion: String
+    - datosLegales: Map
+  }
+
+  class ContextoJurisdiccion {
+    - codigo: String
+    - nombre: String
+    - entidadEmisora: String
+    - requisitosObligatorios: Set
+  }
+
+  interface TituloPropiedad {
+    + getCodigoNotarial(): String
+    + getJurisdiccion(): String
+    + getContenido(): String
+    + getHash(): String
+    + getFirma(): String
+    + verificarIntegridad(servicio): boolean
+    + mostrarDocumento(): void
+  }
+
+  class TituloPropiedadArgentina
+  class TituloPropiedadChile
+}
+
+package "Validaciones y seguridad" {
+  class ValidadorIdentidad {
+    + validar(solicitud): void
+  }
+
+  class ValidadorLegal {
+    + validar(solicitud, contexto): void
+  }
+
+  class CodigoNotarial {
+    - secuencia: AtomicLong
+    + generar(codigo): String
+  }
+
+  class ServicioFirmaDigital {
+    - claves: KeyPair
+    + firmar(contenido): String
+    + verificar(contenido, firma): boolean
+  }
+}
+
+package "Factory Method" {
+  abstract class CreadorTitulo {
+    - contexto: ContextoJurisdiccion
+    + emitir(solicitud, validador, codigo, firma): TituloPropiedad
+    # construirTitulo(codigo, contenido, hash, firma): TituloPropiedad
+    + getContexto(): ContextoJurisdiccion
+  }
+
+  class CreadorArgentina {
+    # construirTitulo(...): TituloPropiedad
+  }
+
+  class CreadorChile {
+    # construirTitulo(...): TituloPropiedad
+  }
+}
+
+package "Gestión" {
+  class RegistroCreadores {
+    - creadores: ConcurrentHashMap
+    + registrar(creator): void
+    + obtener(jurisdiccion): CreadorTitulo
+    + listarJurisdicciones(): Set
+  }
+
+  class GestorEmision {
+    - estados: ConcurrentHashMap
+    - titulos: ConcurrentHashMap
+    + emitir(solicitud): TituloPropiedad
+    + consultarEstado(id): EstadoEmision
+    + verificarTitulo(id): boolean
+    + obtenerTitulo(id): TituloPropiedad
+  }
+
+  class Main
+}
+
+TituloPropiedad <|.. TituloPropiedadArgentina
+TituloPropiedad <|.. TituloPropiedadChile
+
+CreadorTitulo <|-- CreadorArgentina
+CreadorTitulo <|-- CreadorChile
+
+CreadorTitulo --> ContextoJurisdiccion
+CreadorTitulo ..> ValidadorIdentidad
+CreadorTitulo ..> ValidadorLegal
+CreadorTitulo ..> CodigoNotarial
+CreadorTitulo ..> ServicioFirmaDigital
+CreadorTitulo ..> TituloPropiedad : crea
+
+RegistroCreadores o-- "0..*" CreadorTitulo
+GestorEmision --> RegistroCreadores
+GestorEmision --> ValidadorIdentidad
+GestorEmision --> ValidadorLegal
+GestorEmision --> CodigoNotarial
+GestorEmision --> ServicioFirmaDigital
+GestorEmision --> SolicitudTitulo
+GestorEmision --> EstadoEmision
+GestorEmision --> TituloPropiedad
+
+Main ..> GestorEmision
+Main ..> SolicitudTitulo
+
+@enduml
