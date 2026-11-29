@@ -1,0 +1,72 @@
+
+@startuml
+
+class Evento {
+    - fechaHora : LocalDateTime {final}
+    - sector : String {final}
+    - descripcion : String {final}
+    + Evento(sector : String, descripcion : String)
+    + getFechaHora() : LocalDateTime
+    + getSector() : String
+    + getDescripcion() : String
+    + toString() : String
+}
+
+class RegistroActividades {
+    - {static} instancia : RegistroActividades
+    - eventos : List<Evento> {final}
+    - RegistroActividades()
+    + {static} getInstancia() : RegistroActividades
+    + registrarEvento(sector : String, descripcion : String) : void
+    + obtenerHistorialCompleto() : List<Evento>
+    + filtrarPorSector(sector : String) : List<Evento>
+    + obtenerCantidadEventos() : int
+}
+
+class ModuloPrestamos {
+    - registro : RegistroActividades
+    + ModuloPrestamos()
+    + registrarPrestamo(socio : String, libro : String) : void
+}
+
+class ModuloDevoluciones {
+    - registro : RegistroActividades
+    + ModuloDevoluciones()
+    + registrarDevolucion(socio : String, libro : String) : void
+}
+
+class ModuloAtencionSocios {
+    - registro : RegistroActividades
+    + ModuloAtencionSocios()
+    + registrarAtencion(socio : String, motivo : String) : void
+}
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+RegistroActividades "1" *-- "0..*" Evento : almacena
+
+ModuloPrestamos --> RegistroActividades : registra eventos
+ModuloDevoluciones --> RegistroActividades : registra eventos
+ModuloAtencionSocios --> RegistroActividades : registra eventos
+
+Main ..> ModuloPrestamos : crea
+Main ..> ModuloDevoluciones : crea
+Main ..> ModuloAtencionSocios : crea
+Main ..> RegistroActividades : consulta
+
+note right of RegistroActividades
+    Patron: Singleton Lazy
+    Constructor privado
+    Instancia unica compartida
+    Metodos sincronizados
+    Consultas no modificables
+end note
+
+note bottom of Evento
+    Evento inmutable
+    Fecha y hora automaticas
+end note
+
+@enduml
