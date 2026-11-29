@@ -1,0 +1,75 @@
+
+@startuml AlertasStock
+title Sistema de Alertas de Stock Bajo - Observer
+
+interface SujetoStock {
+    +registrarObservador(observador: ObservadorStock): void
+    +eliminarObservador(observador: ObservadorStock): void
+    +notificarObservadores(): void
+}
+
+interface ObservadorStock {
+    +actualizar(nombreProducto: String, stockActual: int, umbralMinimo: int): void
+}
+
+class Producto {
+    -nombre: String
+    -stock: int
+    -umbralMinimo: int
+    +Producto(nombre: String, stockInicial: int, umbralMinimo: int)
+    +getNombre(): String
+    +getStock(): int
+    +getUmbralMinimo(): int
+    +disminuirStock(cantidad: int): void
+    +toString(): String
+}
+
+class SistemaInventario {
+    -producto: Producto
+    -observadores: CopyOnWriteArrayList
+    -alertaActiva: boolean
+    +SistemaInventario(producto: Producto)
+    +registrarObservador(observador: ObservadorStock): void
+    +eliminarObservador(observador: ObservadorStock): void
+    +notificarObservadores(): void
+    +realizarVenta(cantidad: int): void
+    -evaluarStock(): void
+    +getProducto(): Producto
+}
+
+class DepartamentoCompras {
+    +actualizar(nombreProducto: String, stockActual: int, umbralMinimo: int): void
+}
+
+class SistemaMarketing {
+    +actualizar(nombreProducto: String, stockActual: int, umbralMinimo: int): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoStock <|.. SistemaInventario
+ObservadorStock <|.. DepartamentoCompras
+ObservadorStock <|.. SistemaMarketing
+
+SistemaInventario *-- Producto : administra
+SistemaInventario o-- "0..*" ObservadorStock : notifica
+
+Main ..> SistemaInventario : utiliza
+Main ..> DepartamentoCompras : registra
+Main ..> SistemaMarketing : registra
+
+note right of SistemaInventario
+  Evalúa el stock después de cada venta.
+  Notifica cuando cruza el umbral
+  y la alerta no estaba activa.
+end note
+
+note bottom of Producto
+  El stock es privado.
+  Solo se modifica mediante
+  disminuirStock().
+end note
+
+@enduml
