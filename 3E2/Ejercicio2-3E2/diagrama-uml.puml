@@ -1,0 +1,68 @@
+
+@startuml
+title Creador de Conexiones a Repositorios de Archivos
+
+interface Almacenamiento {
+    +guardar(nombreArchivo: String, contenido: String): void
+    +recuperar(nombreArchivo: String): String
+}
+
+class AlmacenamientoLocal {
+    -archivos: Map<String, String>
+    -directorio: String
+    +AlmacenamientoLocal(directorio: String)
+    +guardar(nombreArchivo: String, contenido: String): void
+    +recuperar(nombreArchivo: String): String
+}
+
+class AlmacenamientoNube {
+    -archivos: Map<String, String>
+    -nombreServicio: String
+    +AlmacenamientoNube(nombreServicio: String)
+    +guardar(nombreArchivo: String, contenido: String): void
+    +recuperar(nombreArchivo: String): String
+}
+
+abstract class CreadorAlmacenamiento {
+    {abstract} +crearAlmacenamiento(): Almacenamiento
+    +ejecutarAlmacenamiento(nombreArchivo: String, contenido: String): void
+}
+
+class CreadorLocal {
+    -directorio: String
+    +CreadorLocal(directorio: String)
+    +crearAlmacenamiento(): Almacenamiento
+}
+
+class CreadorNube {
+    -nombreServicio: String
+    +CreadorNube(nombreServicio: String)
+    +crearAlmacenamiento(): Almacenamiento
+}
+
+class GestorArchivos {
+    -almacenamiento: Almacenamiento
+    +GestorArchivos(almacenamiento: Almacenamiento)
+    +guardarArchivo(nombreArchivo: String, contenido: String): void
+    +recuperarArchivo(nombreArchivo: String): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+Almacenamiento <|.. AlmacenamientoLocal
+Almacenamiento <|.. AlmacenamientoNube
+
+CreadorAlmacenamiento <|-- CreadorLocal
+CreadorAlmacenamiento <|-- CreadorNube
+
+CreadorLocal ..> AlmacenamientoLocal : crea
+CreadorNube ..> AlmacenamientoNube : crea
+
+CreadorAlmacenamiento ..> Almacenamiento : utiliza
+GestorArchivos --> Almacenamiento : utiliza
+Main ..> CreadorAlmacenamiento : selecciona
+Main ..> GestorArchivos : configura
+
+@enduml
