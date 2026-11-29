@@ -32,13 +32,21 @@ Por último, la clase Main simula tres terminales que envían documentos mediant
 
 Código Clave:
 
-Sistema Funcionando:<img width="643" height="551" alt="image" src="https://github.com/user-attachments/assets/5befca25-8560-483e-931f-6dccd227111e" /><img width="395" height="537" alt="image" src="https://github.com/user-attachments/assets/f3b758ca-0056-4397-a600-3eadaa1d9cea" />
+Sistema Funcionando:
 
-Diagrama UML:<img width="738" height="558" alt="diagrama-uml" src="https://github.com/user-attachments/assets/1ab42911-d748-422e-8135-6c3fc3139aa2" />
+<img width="643" height="551" alt="image" src="https://github.com/user-attachments/assets/5befca25-8560-483e-931f-6dccd227111e" /><img width="395" height="537" alt="image" src="https://github.com/user-attachments/assets/f3b758ca-0056-4397-a600-3eadaa1d9cea" />
 
-ColaImpresion:<img width="733" height="606" alt="image" src="https://github.com/user-attachments/assets/46ae68f9-98e4-45ac-9910-3c0e54852d17" /><img width="662" height="543" alt="image" src="https://github.com/user-attachments/assets/66b12c6a-03c1-4df7-96d7-26f67fc95506" /><img width="642" height="268" alt="image" src="https://github.com/user-attachments/assets/7c1ac029-6c44-4eb7-9451-b3ab31410248" />
+Diagrama UML:
 
-Documento:<img width="630" height="616" alt="image" src="https://github.com/user-attachments/assets/392761a4-b14f-42b8-9db4-2df8552ed98d" />
+<img width="738" height="558" alt="diagrama-uml" src="https://github.com/user-attachments/assets/1ab42911-d748-422e-8135-6c3fc3139aa2" />
+
+ColaImpresion:
+
+<img width="733" height="606" alt="image" src="https://github.com/user-attachments/assets/46ae68f9-98e4-45ac-9910-3c0e54852d17" /><img width="662" height="543" alt="image" src="https://github.com/user-attachments/assets/66b12c6a-03c1-4df7-96d7-26f67fc95506" /><img width="642" height="268" alt="image" src="https://github.com/user-attachments/assets/7c1ac029-6c44-4eb7-9451-b3ab31410248" />
+
+Documento:
+
+<img width="630" height="616" alt="image" src="https://github.com/user-attachments/assets/392761a4-b14f-42b8-9db4-2df8552ed98d" />
 
 Main:
 
