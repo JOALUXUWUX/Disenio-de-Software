@@ -1,0 +1,89 @@
+
+@startuml
+title Ejercicio 10 - Administrador Concurrente de Turnos
+
+class Turno {
+    - id: int
+    - paciente: String
+    - profesional: String
+    - fecha: LocalDate
+    - horario: LocalTime
+    + Turno(id, paciente, profesional, fecha, horario)
+    + getId(): int
+    + getPaciente(): String
+    + getProfesional(): String
+    + getFecha(): LocalDate
+    + getHorario(): LocalTime
+    + toString(): String
+}
+
+class AdministradorTurnos {
+    - {static} INSTANCIA: AdministradorTurnos
+    - agendas: Map<ClaveAgenda, Set<LocalTime>>
+    - reservas: Map<ClaveTurno, Turno>
+    - siguienteId: int
+    - AdministradorTurnos()
+    + {static} getInstancia(): AdministradorTurnos
+    + cargarHorario(profesional, fecha, horario): void
+    + reservarTurno(paciente, profesional, fecha, horario): Turno
+    + cancelarTurno(id): boolean
+    + consultarAgenda(profesional, fecha): List<String>
+    + getTurnosReservados(): List<Turno>
+    + getCantidadReservados(): int
+    + mostrarAgenda(profesional, fecha): void
+}
+
+class InstanciaHolder <<static>> {
+    - {static} INSTANCIA: AdministradorTurnos
+}
+
+class ModuloRecepcion {
+    - administrador: AdministradorTurnos
+    + ModuloRecepcion()
+    + solicitarTurno(paciente, profesional, fecha, horario): Turno
+    + consultarAgenda(profesional, fecha): void
+    + cancelarTurno(id): boolean
+}
+
+class PuestoAutoservicio {
+    - administrador: AdministradorTurnos
+    + PuestoAutoservicio()
+    + solicitarTurno(paciente, profesional, fecha, horario): Turno
+    + consultarAgenda(profesional, fecha): void
+    + cancelarTurno(id): boolean
+}
+
+class Main {
+    + {static} main(args): void
+}
+
+class ClaveAgenda <<record>>
+class ClaveTurno <<record>>
+
+InstanciaHolder --> AdministradorTurnos : crea única instancia
+
+ModuloRecepcion --> AdministradorTurnos : utiliza
+PuestoAutoservicio --> AdministradorTurnos : utiliza
+
+AdministradorTurnos "1" *-- "0..*" Turno : administra reservas
+AdministradorTurnos ..> ClaveAgenda : organiza agendas
+AdministradorTurnos ..> ClaveTurno : identifica reservas
+
+Main --> ModuloRecepcion : crea
+Main --> PuestoAutoservicio : crea
+Main --> AdministradorTurnos : configura y verifica
+
+note right of AdministradorTurnos
+  Singleton Thread-Safe
+  Métodos sincronizados
+  Reserva atómica
+  Evita horarios duplicados
+end note
+
+note bottom of Main
+  20 hilos concurrentes
+  1 reserva exitosa
+  19 solicitudes rechazadas
+end note
+
+@enduml
