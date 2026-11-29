@@ -1,0 +1,63 @@
+
+@startuml
+
+class AuditorSeguridad <<enum>> {
+    {static} INSTANCE
+    - registros : List<EventoAuditoria>
+    - contador : AtomicLong
+    - bloqueo : ReentrantLock
+    + registrarEvento(idSesion : String, operador : String, accion : String) : void
+    + cantidadRegistros() : int
+    + obtenerTrazaCompleta() : List<EventoAuditoria>
+    + mostrarTrazaCompleta() : void
+}
+
+class EventoAuditoria {
+    - id : long {final}
+    - idSesion : String {final}
+    - operador : String {final}
+    - accion : String {final}
+    - marcaTemporal : Instant {final}
+    + EventoAuditoria(id, idSesion, operador, accion, marcaTemporal)
+    + getId() : long
+    + getIdSesion() : String
+    + getOperador() : String
+    + getAccion() : String
+    + getMarcaTemporal() : Instant
+    + toString() : String
+}
+
+class Operador {
+    - nombre : String
+    - idSesion : String
+    - auditor : AuditorSeguridad
+    + Operador(nombre : String, idSesion : String)
+    + run() : void
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+interface Runnable
+
+AuditorSeguridad "1" *-- "0..*" EventoAuditoria : almacena
+Operador --> AuditorSeguridad : registra eventos
+Operador ..|> Runnable
+Main ..> AuditorSeguridad : consulta auditor
+Main ..> Operador : crea hilos
+
+note right of AuditorSeguridad
+  Patron: Singleton enum
+  ReentrantLock para sincronizacion
+  AtomicLong para identificadores
+  List.copyOf() para consulta inmutable
+end note
+
+note bottom of EventoAuditoria
+  Eventos inmutables
+  Identificador secuencial
+  Marca temporal
+end note
+
+@enduml
