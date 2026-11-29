@@ -1,0 +1,36 @@
+
+@startuml
+
+class ControladorDispositivo {
+    - disponible : boolean
+    - estado : String
+    - ControladorDispositivo()
+    - Instancia
+    + getInstance() : ControladorDispositivo {static}
+    + enviarComando(comando : String) : void
+    + leerEstado() : void
+    + estaDisponible() : boolean
+    + establecerDisponibilidad(disponibilidad : boolean) : void
+}
+
+class Instancia {
+    {static} - INSTANCE : ControladorDispositivo
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+Main ..> ControladorDispositivo : solicita instancia
+ControladorDispositivo ..> Instancia : obtiene instancia unica
+
+note right of ControladorDispositivo
+  Aplicacion: ControladorDispositivo
+  Patron: Singleton
+  Constructor privado
+  Acceso unico al controlador
+  Operaciones sincronizadas
+  Estado operacional del dispositivo
+end note
+
+@enduml
