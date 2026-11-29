@@ -1,0 +1,45 @@
+
+@startuml
+class Documento {
+    - nombreArchivo : String
+    - autor : String
+    + Documento(nombreArchivo : String, autor : String)
+    + getNombreArchivo() : String
+    + getAutor() : String
+    + toString() : String
+}
+
+class ColaImpresion {
+    - documentos : Queue<Documento>
+    - ColaImpresion()
+    - Instancia
+    + getInstance() : ColaImpresion {static}
+    + encolarDocumento(documento : Documento) : void
+    + procesarDocumentos() : void
+    + cantidadPendiente() : int
+}
+
+class Instancia {
+    {static} - INSTANCE : ColaImpresion
+}
+
+class Main {
+    + main(args : String[]) : void {static}
+}
+
+ColaImpresion "1" *-- "0..*" Documento : administra
+ColaImpresion ..> Instancia : obtiene instancia unica
+Main ..> ColaImpresion : solicita instancia
+Main ..> Documento : crea documentos
+
+note right of ColaImpresion
+  Aplicacion: ColaImpresion
+  Patron: Singleton
+  Constructor privado
+  Inicializacion diferida
+  Cola compartida
+  Metodos synchronized
+  Procesamiento secuencial
+end note
+
+@enduml
