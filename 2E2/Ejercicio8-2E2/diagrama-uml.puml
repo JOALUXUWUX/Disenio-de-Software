@@ -1,0 +1,75 @@
+
+@startuml
+title Ejercicio 8 - Registro Compartido de Movimientos de Insumos
+
+class RegistroInsumos <<Singleton>> {
+    - instancia : RegistroInsumos
+    - historial : List<Movimiento>
+    - RegistroInsumos()
+    + getInstancia() : RegistroInsumos
+    + registrarEntrada(codigo : String, cantidad : int, sector : String) : void
+    + registrarSalida(codigo : String, cantidad : int, sector : String) : void
+    - validarDatos(codigo : String, cantidad : int, sector : String) : void
+    - calcularSaldo(codigo : String) : int
+    + consultarSaldo(codigo : String) : int
+    + getHistorial() : List<Movimiento>
+    + filtrarPorInsumo(codigo : String) : List<Movimiento>
+    + filtrarPorSector(sector : String) : List<Movimiento>
+    + mostrarHistorial() : void
+}
+
+class Movimiento {
+    - codigoInsumo : String
+    - tipo : TipoMovimiento
+    - cantidad : int
+    - sector : String
+    - fecha : LocalDateTime
+    + Movimiento(codigo : String, tipo : TipoMovimiento, cantidad : int, sector : String)
+    + getCodigoInsumo() : String
+    + getTipo() : TipoMovimiento
+    + getCantidad() : int
+    + getSector() : String
+    + getFecha() : LocalDateTime
+    + toString() : String
+}
+
+enum TipoMovimiento {
+    ENTRADA
+    SALIDA
+}
+
+class SectorHospital {
+    - nombre : String
+    - registro : RegistroInsumos
+    + SectorHospital(nombre : String)
+    + registrarEntrada(codigo : String, cantidad : int) : void
+    + registrarSalida(codigo : String, cantidad : int) : void
+    + consultarSaldo(codigo : String) : void
+    + getNombre() : String
+}
+
+class Main {
+    + main(args : String[]) : void
+}
+
+SectorHospital --> RegistroInsumos : utiliza
+RegistroInsumos "1" *-- "0..*" Movimiento : historial
+Movimiento --> TipoMovimiento
+Main ..> SectorHospital : crea 3 sectores
+Main ..> RegistroInsumos : consulta y verifica
+
+note right of RegistroInsumos
+  Singleton Lazy
+  Constructor privado
+  Instancia unica
+  Operaciones sincronizadas
+  Control de stock disponible
+end note
+
+note bottom of Movimiento
+  Clase inmutable
+  Atributos privados y finales
+  Sin metodos modificadores
+end note
+
+@enduml
