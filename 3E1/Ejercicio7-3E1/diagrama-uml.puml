@@ -1,0 +1,73 @@
+
+@startuml
+title Ejercicio 7 - Generador de Interfaz Adaptativa
+
+enum TipoComponente {
+    BOTON
+    CAMPO_TEXTO
+}
+
+interface ComponenteUI {
+    +renderizar(): void
+    +interactuar(entrada: String): void
+}
+
+class BotonOscuro {
+    +renderizar(): void
+    +interactuar(entrada: String): void
+}
+
+class CampoTextoOscuro {
+    -texto: String
+    +renderizar(): void
+    +interactuar(entrada: String): void
+}
+
+class BotonMinimalista {
+    +renderizar(): void
+    +interactuar(entrada: String): void
+}
+
+class CampoTextoMinimalista {
+    -texto: String
+    +renderizar(): void
+    +interactuar(entrada: String): void
+}
+
+abstract class CreadorInterfaz {
+    {abstract} +crearComponente(tipo: TipoComponente): ComponenteUI
+}
+
+class CreadorEscritorio {
+    +crearComponente(tipo: TipoComponente): ComponenteUI
+}
+
+class CreadorMovil {
+    +crearComponente(tipo: TipoComponente): ComponenteUI
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ComponenteUI <|.. BotonOscuro
+ComponenteUI <|.. CampoTextoOscuro
+ComponenteUI <|.. BotonMinimalista
+ComponenteUI <|.. CampoTextoMinimalista
+
+CreadorInterfaz <|-- CreadorEscritorio
+CreadorInterfaz <|-- CreadorMovil
+
+CreadorEscritorio ..> BotonOscuro : crea
+CreadorEscritorio ..> CampoTextoOscuro : crea
+CreadorMovil ..> BotonMinimalista : crea
+CreadorMovil ..> CampoTextoMinimalista : crea
+
+CreadorInterfaz ..> ComponenteUI : retorna
+CreadorInterfaz ..> TipoComponente : utiliza
+
+Main ..> CreadorInterfaz : selecciona
+Main ..> TipoComponente : solicita
+Main ..> ComponenteUI : utiliza
+
+@enduml
