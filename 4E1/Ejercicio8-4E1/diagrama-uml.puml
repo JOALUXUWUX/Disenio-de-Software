@@ -1,0 +1,100 @@
+@startuml
+title Ejercicio 8 - Gestor de Proyectos (Patrón Observer)
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ObservadorTarea {
+    +recibirCambio(evento: EventoTarea): void
+}
+
+interface SujetoTarea {
+    +registrarObservador(observador: ObservadorTarea): void
+    +eliminarObservador(observador: ObservadorTarea): void
+    +notificarObservadores(evento: EventoTarea): void
+}
+
+enum EstadoTarea {
+    PENDIENTE
+    EN_PROGRESO
+    COMPLETADA
+}
+
+class EventoTarea {
+    -nombreTarea: String
+    -estadoAnterior: EstadoTarea
+    -estadoNuevo: EstadoTarea
+    -fecha: LocalDateTime
+    +getNombreTarea(): String
+    +getEstadoAnterior(): EstadoTarea
+    +getEstadoNuevo(): EstadoTarea
+    +getFecha(): LocalDateTime
+    +toString(): String
+}
+
+class Tarea {
+    -nombre: String
+    -estado: EstadoTarea
+    -observadores: CopyOnWriteArrayList<ObservadorTarea>
+    +Tarea(nombre: String)
+    +registrarObservador(observador: ObservadorTarea): void
+    +eliminarObservador(observador: ObservadorTarea): void
+    +notificarObservadores(evento: EventoTarea): void
+    +cambiarEstado(nuevoEstado: EstadoTarea): void
+    +getNombre(): String
+    +getEstado(): EstadoTarea
+}
+
+class NotificadorCorreo {
+    -destinatario: String
+    +NotificadorCorreo(destinatario: String)
+    +recibirCambio(evento: EventoTarea): void
+}
+
+class EstadisticasProyecto {
+    -cambiosPorEstado: Map<EstadoTarea, Integer>
+    +EstadisticasProyecto()
+    +recibirCambio(evento: EventoTarea): void
+    +mostrarEstadisticas(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoTarea <|.. Tarea
+
+ObservadorTarea <|.. NotificadorCorreo
+ObservadorTarea <|.. EstadisticasProyecto
+
+Tarea "1" o-- "0..*" ObservadorTarea : notifica
+Tarea ..> EventoTarea : crea
+EventoTarea --> EstadoTarea : utiliza
+
+Main ..> Tarea : crea y configura
+Main ..> NotificadorCorreo : registra
+Main ..> EstadisticasProyecto : registra
+Main ..> EstadoTarea : cambia estado
+
+note right of Tarea
+  Mantiene el estado de la tarea.
+  No conoce las clases concretas
+  de los observadores.
+end note
+
+note bottom of ObservadorTarea
+  Interfaz común para todos
+  los receptores de eventos.
+end note
+
+note bottom of NotificadorCorreo
+  Simula el envío de correos
+  electrónicos por consola.
+end note
+
+note bottom of EstadisticasProyecto
+  Actualiza los contadores
+  cuando recibe un evento.
+end note
+
+@enduml
