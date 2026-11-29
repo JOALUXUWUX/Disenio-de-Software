@@ -1,0 +1,90 @@
+
+@startuml
+title Ejercicio 6 - Factoría de Métodos de Pago
+
+interface PasarelaPago {
+    +cobrar(monto: double): Comprobante
+}
+
+class PagoTarjeta {
+    -COMISION: double
+    +cobrar(monto: double): Comprobante
+}
+
+class PagoTransferencia {
+    +cobrar(monto: double): Comprobante
+}
+
+class PagoMonedero {
+    -COMISION: double
+    +cobrar(monto: double): Comprobante
+}
+
+class Comprobante {
+    -codigo: String
+    -metodo: String
+    -montoOriginal: double
+    -comision: double
+    -total: double
+    -aprobado: boolean
+    +Comprobante(metodo: String, montoOriginal: double, comision: double)
+    +mostrar(): void
+}
+
+abstract class CreadorPasarela {
+    {abstract} +crearPasarela(): PasarelaPago
+}
+
+class CreadorTarjeta {
+    +crearPasarela(): PasarelaPago
+}
+
+class CreadorTransferencia {
+    +crearPasarela(): PasarelaPago
+}
+
+class CreadorMonedero {
+    +crearPasarela(): PasarelaPago
+}
+
+class OrdenCompra {
+    -monto: double
+    -metodoPago: int
+    +OrdenCompra(monto: double, metodoPago: int)
+    +getMonto(): double
+    +getMetodoPago(): int
+}
+
+class FabricaPagos {
+    +obtenerCreador(orden: OrdenCompra): CreadorPasarela
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+PasarelaPago <|.. PagoTarjeta
+PasarelaPago <|.. PagoTransferencia
+PasarelaPago <|.. PagoMonedero
+
+CreadorPasarela <|-- CreadorTarjeta
+CreadorPasarela <|-- CreadorTransferencia
+CreadorPasarela <|-- CreadorMonedero
+
+CreadorTarjeta ..> PagoTarjeta : crea
+CreadorTransferencia ..> PagoTransferencia : crea
+CreadorMonedero ..> PagoMonedero : crea
+
+PagoTarjeta ..> Comprobante : genera
+PagoTransferencia ..> Comprobante : genera
+PagoMonedero ..> Comprobante : genera
+
+FabricaPagos ..> OrdenCompra : valida
+FabricaPagos ..> CreadorPasarela : selecciona
+
+Main ..> OrdenCompra : crea
+Main ..> FabricaPagos : solicita
+Main ..> PasarelaPago : utiliza
+Main ..> Comprobante : muestra
+
+@enduml
