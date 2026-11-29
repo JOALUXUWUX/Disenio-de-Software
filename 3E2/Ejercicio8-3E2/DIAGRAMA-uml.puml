@@ -1,0 +1,61 @@
+
+@startuml
+title Ejercicio 8 - Sistema de Importacion de Datos
+
+interface Importador {
+    + importar(rutaArchivo: String): void
+}
+
+class ImportadorCSV {
+    + importar(rutaArchivo: String): void
+}
+
+class ImportadorXML {
+    + importar(rutaArchivo: String): void
+}
+
+class ImportadorJSON {
+    + importar(rutaArchivo: String): void
+}
+
+abstract class CreadorImportador {
+    {abstract} # crearImportador(): Importador
+    + procesarImportacion(rutaArchivo: String): void
+}
+
+class CreadorCSV {
+    # crearImportador(): Importador
+}
+
+class CreadorXML {
+    # crearImportador(): Importador
+}
+
+class CreadorJSON {
+    # crearImportador(): Importador
+}
+
+class SelectorCreador {
+    - creadores: Map<String, CreadorImportador>
+    + obtenerCreador(formato: String): CreadorImportador
+}
+
+class Main {
+    + main(args: String[]): void
+}
+
+Importador <|.. ImportadorCSV
+Importador <|.. ImportadorXML
+Importador <|.. ImportadorJSON
+
+CreadorImportador <|-- CreadorCSV
+CreadorImportador <|-- CreadorXML
+CreadorImportador <|-- CreadorJSON
+
+CreadorImportador ..> Importador : crea y utiliza
+
+SelectorCreador o-- CreadorImportador : administra
+Main --> SelectorCreador : consulta
+Main --> CreadorImportador : utiliza
+
+@enduml
