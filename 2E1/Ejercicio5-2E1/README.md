@@ -33,13 +33,21 @@ Para administrar el dispositivo se implementaron métodos que permiten enviar co
 Los métodos utilizan synchronized para coordinar el acceso concurrente al controlador y evitar que varias operaciones modifiquen su estado simultáneamente.
 
 Codigo Clave
-Sistema Funcionando:<img width="450" height="493" alt="image" src="https://github.com/user-attachments/assets/735ab243-4730-4248-bd23-53784caae474" /><img width="319" height="165" alt="image" src="https://github.com/user-attachments/assets/30dcfae3-de63-481c-b820-e8dd5a34c89a" />
+Sistema Funcionando:
 
-Diagrama UML:<img width="645" height="507" alt="diagrama-uml" src="https://github.com/user-attachments/assets/16341b0d-1f75-4bc5-979f-53f7acfb462d" />
+<img width="450" height="493" alt="image" src="https://github.com/user-attachments/assets/735ab243-4730-4248-bd23-53784caae474" /><img width="319" height="165" alt="image" src="https://github.com/user-attachments/assets/30dcfae3-de63-481c-b820-e8dd5a34c89a" />
 
-ControladorDispositivo:<img width="884" height="478" alt="image" src="https://github.com/user-attachments/assets/4a8e942c-a664-4ef1-a0ea-7ca26bd0a0f0" /><img width="712" height="473" alt="image" src="https://github.com/user-attachments/assets/43c8b6c7-aeb4-4e2d-9520-ffaff71aaf2a" /><img width="784" height="444" alt="image" src="https://github.com/user-attachments/assets/aeaf979a-9482-4ef2-b0c6-2c0e443bbfcd" />
+Diagrama UML:
 
-Main:<img width="791" height="489" alt="image" src="https://github.com/user-attachments/assets/84e45908-1fc1-476c-b159-02198d009e3a" />
+<img width="645" height="507" alt="diagrama-uml" src="https://github.com/user-attachments/assets/16341b0d-1f75-4bc5-979f-53f7acfb462d" />
+
+ControladorDispositivo:
+
+<img width="884" height="478" alt="image" src="https://github.com/user-attachments/assets/4a8e942c-a664-4ef1-a0ea-7ca26bd0a0f0" /><img width="712" height="473" alt="image" src="https://github.com/user-attachments/assets/43c8b6c7-aeb4-4e2d-9520-ffaff71aaf2a" /><img width="784" height="444" alt="image" src="https://github.com/user-attachments/assets/aeaf979a-9482-4ef2-b0c6-2c0e443bbfcd" />
+
+Main:
+
+<img width="791" height="489" alt="image" src="https://github.com/user-attachments/assets/84e45908-1fc1-476c-b159-02198d009e3a" />
 <img width="726" height="457" alt="image" src="https://github.com/user-attachments/assets/ccbc029a-a069-40d7-9405-3b62ee3bfdb8" />
 
 
