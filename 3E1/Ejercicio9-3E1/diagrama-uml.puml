@@ -1,0 +1,143 @@
+
+@startuml
+title Ejercicio 9 - Fábrica Avanzada de Conectores IoT
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+enum EstadoConexion {
+    DESCONECTADO
+    CONECTANDO
+    CONECTADO
+    ERROR
+}
+
+class ConfiguracionIoT {
+    -direccion: String
+    -usuario: String
+    -contrasena: String
+    -conexionSegura: boolean
+    +validar(protocolo: String): void
+    +getDireccion(): String
+    +getUsuario(): String
+    +isConexionSegura(): boolean
+}
+
+class ExcepcionInicializacion {
+    +ExcepcionInicializacion(mensaje: String)
+    +ExcepcionInicializacion(mensaje: String, causa: Throwable)
+}
+
+interface ConectorIoT {
+    +inicializar(configuracion: ConfiguracionIoT): void
+    +desconectar(): void
+    +reconectar(configuracion: ConfiguracionIoT): void
+    +getEstado(): EstadoConexion
+    +getProtocolo(): String
+}
+
+class ConectorMQTT {
+    -estado: AtomicReference
+    +inicializar(configuracion: ConfiguracionIoT): void
+    +desconectar(): void
+    +reconectar(configuracion: ConfiguracionIoT): void
+    +getEstado(): EstadoConexion
+    +getProtocolo(): String
+}
+
+class ConectorHTTP {
+    -estado: AtomicReference
+    +inicializar(configuracion: ConfiguracionIoT): void
+    +desconectar(): void
+    +reconectar(configuracion: ConfiguracionIoT): void
+    +getEstado(): EstadoConexion
+    +getProtocolo(): String
+}
+
+class ConectorCoAP {
+    -estado: AtomicReference
+    +inicializar(configuracion: ConfiguracionIoT): void
+    +desconectar(): void
+    +reconectar(configuracion: ConfiguracionIoT): void
+    +getEstado(): EstadoConexion
+    +getProtocolo(): String
+}
+
+abstract class CreadorConector {
+    {abstract} +crearConector(): ConectorIoT
+    +crearEInicializar(configuracion: ConfiguracionIoT, metricas: GestorMetricas): ConectorIoT
+}
+
+class CreadorMQTT {
+    +crearConector(): ConectorIoT
+}
+
+class CreadorHTTP {
+    +crearConector(): ConectorIoT
+}
+
+class CreadorCoAP {
+    +crearConector(): ConectorIoT
+}
+
+class RegistroFactorias {
+    -factorias: ConcurrentMap
+    +registrar(protocolo: String, creador: CreadorConector): void
+    +obtener(protocolo: String): CreadorConector
+    +eliminar(protocolo: String): boolean
+}
+
+class GestorMetricas {
+    -inicializaciones: ConcurrentMap
+    -exitosas: ConcurrentMap
+    -fallidas: ConcurrentMap
+    -estados: ConcurrentMap
+    +registrar(protocolo: String, estado: EstadoConexion): void
+    +mostrarMetricas(): void
+}
+
+class GestorConexiones {
+    -registro: RegistroFactorias
+    -metricas: GestorMetricas
+    -conexiones: ConcurrentMap
+    -ejecutor: ExecutorService
+    +crearConexionAsync(protocolo: String, configuracion: ConfiguracionIoT): CompletableFuture
+    +reconectarAsync(protocolo: String, configuracion: ConfiguracionIoT): CompletableFuture
+    +desconectar(protocolo: String): void
+    +mostrarConexiones(): void
+    +close(): void
+}
+
+class Main {
+    +main(args: String[]): void
+    -solicitarConfiguracion(scanner: Scanner, protocolo: String): ConfiguracionIoT
+}
+
+ConectorIoT <|.. ConectorMQTT
+ConectorIoT <|.. ConectorHTTP
+ConectorIoT <|.. ConectorCoAP
+
+CreadorConector <|-- CreadorMQTT
+CreadorConector <|-- CreadorHTTP
+CreadorConector <|-- CreadorCoAP
+
+CreadorMQTT ..> ConectorMQTT : crea
+CreadorHTTP ..> ConectorHTTP : crea
+CreadorCoAP ..> ConectorCoAP : crea
+
+CreadorConector ..> ConectorIoT : crea e inicializa
+CreadorConector ..> GestorMetricas : registra estado
+
+ConectorIoT --> ConfiguracionIoT : utiliza
+ConectorIoT --> EstadoConexion : mantiene
+
+GestorConexiones --> RegistroFactorias : consulta
+GestorConexiones --> GestorMetricas : registra
+GestorConexiones o-- "0..*" ConectorIoT : administra
+RegistroFactorias o-- "0..*" CreadorConector : registra
+
+Main ..> GestorConexiones : utiliza
+Main ..> RegistroFactorias : registra factorías
+Main ..> ConfiguracionIoT : configura
+
+@enduml
