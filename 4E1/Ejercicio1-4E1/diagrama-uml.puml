@@ -1,0 +1,51 @@
+
+@startuml notificador-temperatura-ejercicio1
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+title Ejercicio 1 - Notificador de Cambio de Temperatura
+
+interface Observador {
+    + actualizar(temperatura: double): void
+}
+
+interface Sujeto {
+    + registrarObservador(observador: Observador): void
+    + eliminarObservador(observador: Observador): void
+    + notificarObservadores(): void
+}
+
+class SensorTemperatura {
+    - observadores: List<Observador>
+    - temperatura: double
+    + SensorTemperatura(temperaturaInicial: double)
+    + registrarObservador(observador: Observador): void
+    + eliminarObservador(observador: Observador): void
+    + notificarObservadores(): void
+    + establecerTemperatura(nuevaTemperatura: double): void
+    + getTemperatura(): double
+}
+
+class PantallaTemperatura {
+    - nombre: String
+    + PantallaTemperatura(nombre: String)
+    + actualizar(temperatura: double): void
+}
+
+Sujeto <|.. SensorTemperatura
+Observador <|.. PantallaTemperatura
+
+SensorTemperatura "1" o--> "0..*" Observador : mantiene y notifica
+SensorTemperatura ..> PantallaTemperatura : no depende de su implementación
+
+note right of SensorTemperatura
+  Cuando cambia la temperatura,
+  notifica a todos los observadores
+  registrados.
+end note
+
+note bottom of PantallaTemperatura
+  Recibe el valor actualizado
+  y muestra la temperatura.
+end note
+
+@enduml
