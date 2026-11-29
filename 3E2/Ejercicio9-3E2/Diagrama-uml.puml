@@ -1,0 +1,143 @@
+
+@startuml
+title Ejercicio 9 - Gestor Avanzado de Sensores IoT
+
+skinparam classAttributeIconSize 0
+
+enum EstadoConexion {
+    DESCONECTADO
+    INICIALIZANDO
+    CONECTADO
+    ERROR
+}
+
+class ConfiguracionSensor {
+    - identificador: String
+    - protocolo: String
+    - direccion: int
+    - parametros: Map<String, Integer>
+    + getIdentificador(): String
+    + getProtocolo(): String
+    + getDireccion(): int
+    + obtenerParametro(nombre: String, predeterminado: int): int
+    + simularFallo(): boolean
+}
+
+interface Sensor {
+    + leerDato(): double
+    + getIdentificador(): String
+}
+
+class SensorAmbiental {
+    - configuracion: ConfiguracionSensor
+    - conector: ConectorProtocolo
+    + leerDato(): double
+    + getIdentificador(): String
+}
+
+interface ConectorProtocolo {
+    + inicializar(configuracion: ConfiguracionSensor): void
+    + leerDato(): double
+    + cerrar(): void
+    + getEstado(): EstadoConexion
+}
+
+class ConectorModBus {
+    - estado: EstadoConexion
+    + inicializar(configuracion: ConfiguracionSensor): void
+    + leerDato(): double
+    + cerrar(): void
+    + getEstado(): EstadoConexion
+}
+
+class ConectorI2C {
+    - estado: EstadoConexion
+    + inicializar(configuracion: ConfiguracionSensor): void
+    + leerDato(): double
+    + cerrar(): void
+    + getEstado(): EstadoConexion
+}
+
+class ConectorSPI {
+    - estado: EstadoConexion
+    + inicializar(configuracion: ConfiguracionSensor): void
+    + leerDato(): double
+    + cerrar(): void
+    + getEstado(): EstadoConexion
+}
+
+abstract class CreadorConector {
+    {abstract} # crearConector(): ConectorProtocolo
+    + crearConectorConfigurado(configuracion: ConfiguracionSensor): ConectorProtocolo
+}
+
+class CreadorModBus {
+    # crearConector(): ConectorProtocolo
+}
+
+class CreadorI2C {
+    # crearConector(): ConectorProtocolo
+}
+
+class CreadorSPI {
+    # crearConector(): ConectorProtocolo
+}
+
+class RegistroFactorias {
+    - factorias: ConcurrentMap<String, CreadorConector>
+    + registrar(protocolo: String, creador: CreadorConector): void
+    + obtener(protocolo: String): CreadorConector
+    + eliminar(protocolo: String): boolean
+    + mostrarProtocolos(): void
+}
+
+class GestorSensores {
+    - registro: RegistroFactorias
+    - sensores: ConcurrentMap<String, SensorAmbiental>
+    - conectores: ConcurrentMap<String, ConectorProtocolo>
+    - inicializacionesExitosas: LongAdder
+    - inicializacionesFallidas: LongAdder
+    - lecturasRealizadas: LongAdder
+    + registrarSensor(configuracion: ConfiguracionSensor): void
+    + leerSensor(identificador: String): double
+    + consultarEstado(identificador: String): EstadoConexion
+    + mostrarMetricas(): void
+    + cerrarTodos(): void
+}
+
+class Main {
+    + main(args: String[]): void
+    - registrarSensor(scanner: Scanner, gestor: GestorSensores): void
+    - leerSensor(scanner: Scanner, gestor: GestorSensores): void
+    - consultarEstado(scanner: Scanner, gestor: GestorSensores): void
+}
+
+Sensor <|.. SensorAmbiental
+
+ConectorProtocolo <|.. ConectorModBus
+ConectorProtocolo <|.. ConectorI2C
+ConectorProtocolo <|.. ConectorSPI
+
+CreadorConector <|-- CreadorModBus
+CreadorConector <|-- CreadorI2C
+CreadorConector <|-- CreadorSPI
+
+SensorAmbiental --> ConfiguracionSensor
+SensorAmbiental --> ConectorProtocolo
+
+CreadorConector ..> ConectorProtocolo : crea e inicializa
+CreadorConector ..> ConfiguracionSensor : valida
+
+RegistroFactorias o-- "0..*" CreadorConector : registra
+GestorSensores --> RegistroFactorias
+GestorSensores o-- "0..*" SensorAmbiental
+GestorSensores --> ConectorProtocolo : administra
+GestorSensores ..> EstadoConexion
+
+ConectorProtocolo --> EstadoConexion
+ConectorProtocolo ..> ConfiguracionSensor
+
+Main --> RegistroFactorias
+Main --> GestorSensores
+
+@enduml
