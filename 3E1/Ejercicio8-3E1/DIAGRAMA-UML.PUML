@@ -1,0 +1,73 @@
+
+@startuml
+title Ejercicio 8 - Gestor de Compresión de Archivos
+
+interface Compresor {
+    +comprimir(archivo: String): void
+}
+
+class CompresorZIP {
+    +comprimir(archivo: String): void
+}
+
+class CompresorTAR {
+    +comprimir(archivo: String): void
+}
+
+class CompresorGZ {
+    +comprimir(archivo: String): void
+}
+
+abstract class CreadorCompresor {
+    {abstract} +crearCompresor(): Compresor
+    +ejecutarCompresion(archivo: String): void
+}
+
+class CreadorZIP {
+    +crearCompresor(): Compresor
+}
+
+class CreadorTAR {
+    +crearCompresor(): Compresor
+}
+
+class CreadorGZ {
+    +crearCompresor(): Compresor
+}
+
+class SelectorCompresor {
+    +obtenerCreador(formato: String): CreadorCompresor
+}
+
+class ServicioCompresion {
+    -creador: CreadorCompresor
+    +ServicioCompresion(creador: CreadorCompresor)
+    +comprimirArchivo(archivo: String): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+Compresor <|.. CompresorZIP
+Compresor <|.. CompresorTAR
+Compresor <|.. CompresorGZ
+
+CreadorCompresor <|-- CreadorZIP
+CreadorCompresor <|-- CreadorTAR
+CreadorCompresor <|-- CreadorGZ
+
+CreadorZIP ..> CompresorZIP : crea
+CreadorTAR ..> CompresorTAR : crea
+CreadorGZ ..> CompresorGZ : crea
+
+CreadorCompresor ..> Compresor : retorna
+
+SelectorCompresor ..> CreadorCompresor : selecciona
+ServicioCompresion --> CreadorCompresor : recibe
+CreadorCompresor ..> Compresor : utiliza
+
+Main ..> SelectorCompresor : solicita
+Main ..> ServicioCompresion : utiliza
+
+@enduml
