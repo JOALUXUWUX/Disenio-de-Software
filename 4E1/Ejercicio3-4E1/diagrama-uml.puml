@@ -1,0 +1,80 @@
+
+@startuml
+title Ejercicio 3 - Registro Automático de Auditoría
+
+interface SujetoAuditoria {
+    +registrarObservador(observador: ObservadorAuditoria): void
+    +eliminarObservador(observador: ObservadorAuditoria): void
+    +notificarObservadores(evento: EventoAuditoria): void
+}
+
+interface ObservadorAuditoria {
+    +actualizar(evento: EventoAuditoria): void
+}
+
+class SistemaEmpleados {
+    -empleados: List<Empleado>
+    -observadores: CopyOnWriteArrayList<ObservadorAuditoria>
+    +SistemaEmpleados()
+    +registrarObservador(observador: ObservadorAuditoria): void
+    +eliminarObservador(observador: ObservadorAuditoria): void
+    +notificarObservadores(evento: EventoAuditoria): void
+    +agregarEmpleado(empleado: Empleado): void
+    +modificarEmpleado(id: int, nuevoNombre: String, nuevoPuesto: String): void
+    +eliminarEmpleado(id: int): void
+    -buscarEmpleado(id: int): Empleado
+}
+
+class Empleado {
+    -id: int
+    -nombre: String
+    -puesto: String
+    +Empleado(id: int, nombre: String, puesto: String)
+    +getId(): int
+    +getNombre(): String
+    +getPuesto(): String
+    +setNombre(nombre: String): void
+    +setPuesto(puesto: String): void
+    +toString(): String
+}
+
+class EventoAuditoria {
+    -operacion: String
+    -detalle: String
+    -fecha: LocalDateTime
+    +EventoAuditoria(operacion: String, detalle: String)
+    +getOperacion(): String
+    +getDetalle(): String
+    +getFecha(): LocalDateTime
+    +toString(): String
+}
+
+class AuditorConsola {
+    +actualizar(evento: EventoAuditoria): void
+}
+
+class AuditorArchivo {
+    -archivo: Path
+    +AuditorArchivo()
+    +actualizar(evento: EventoAuditoria): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoAuditoria <|.. SistemaEmpleados
+ObservadorAuditoria <|.. AuditorConsola
+ObservadorAuditoria <|.. AuditorArchivo
+
+SistemaEmpleados "1" o-- "0..*" ObservadorAuditoria : administra
+SistemaEmpleados "1" o-- "0..*" Empleado : gestiona
+SistemaEmpleados ..> EventoAuditoria : genera
+AuditorConsola ..> EventoAuditoria : recibe
+AuditorArchivo ..> EventoAuditoria : recibe
+
+Main ..> SistemaEmpleados : crea
+Main ..> AuditorConsola : registra
+Main ..> AuditorArchivo : registra
+
+@enduml

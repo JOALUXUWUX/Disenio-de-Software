@@ -1,0 +1,5 @@
+[29/11/2026 18:33:49] ALTA DE EMPLEADO - ID: 1, Nombre: Carlos Pérez, Puesto: Desarrollador
+[29/11/2026 18:33:49] ALTA DE EMPLEADO - ID: 2, Nombre: María Gómez, Puesto: Administrativa
+[29/11/2026 18:33:49] MODIFICACIÓN DE EMPLEADO - Antes: ID: 1, Nombre: Carlos Pérez, Puesto: Desarrollador | Después: ID: 1, Nombre: Carlos Pérez, Puesto: Analista de Sistemas
+[29/11/2026 18:33:49] MODIFICACIÓN DE EMPLEADO - Antes: ID: 2, Nombre: María Gómez, Puesto: Administrativa | Después: ID: 2, Nombre: María Gómez, Puesto: Gerente
+[29/11/2026 18:33:49] BAJA DE EMPLEADO - ID: 1, Nombre: Carlos Pérez, Puesto: Analista de Sistemas
