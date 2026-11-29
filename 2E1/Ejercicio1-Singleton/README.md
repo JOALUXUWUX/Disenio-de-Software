@@ -30,17 +30,27 @@ Método obtenerParametro(): permite consultar los valores almacenados utilizando
 
 La clase Main realiza las consultas y comprueba que dos variables obtengan la misma instancia.
 
-Sistema Funcionando:<img width="373" height="282" alt="image" src="https://github.com/user-attachments/assets/58271b03-4097-49a8-bbde-197d5384c910" />
+Codigo Clave:
+
+Sistema Funcionando:
+
+<img width="373" height="282" alt="image" src="https://github.com/user-attachments/assets/58271b03-4097-49a8-bbde-197d5384c910" />
 
 
 Diagramas UML:
+
 <img width="467" height="422" alt="ejercicio1-2e1" src="https://github.com/user-attachments/assets/dd361ed9-e2c9-47f0-8124-b6839053e2d0" />
 
-Codigo Clave:
 
-main:<img width="853" height="495" alt="image" src="https://github.com/user-attachments/assets/8299acb3-ab10-4ed6-b7cd-5b5974c450a4" />
+main:
 
-configuracion:<img width="843" height="519" alt="image" src="https://github.com/user-attachments/assets/8d57afb4-022e-4ade-8830-5b4e76514a37" />
+<img width="853" height="495" alt="image" src="https://github.com/user-attachments/assets/8299acb3-ab10-4ed6-b7cd-5b5974c450a4" />
+
+configuracion:
+
+<img width="843" height="519" alt="image" src="https://github.com/user-attachments/assets/8d57afb4-022e-4ade-8830-5b4e76514a37" />
 <img width="841" height="390" alt="image" src="https://github.com/user-attachments/assets/6d25c6eb-2751-4438-aa1e-5725b08f8150" />
 
-propiedades:<img width="461" height="153" alt="image" src="https://github.com/user-attachments/assets/7b4a5c6e-123a-47c2-bb8a-de84853616e0" />
+propiedades:
+
+<img width="461" height="153" alt="image" src="https://github.com/user-attachments/assets/7b4a5c6e-123a-47c2-bb8a-de84853616e0" />
