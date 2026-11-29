@@ -1,0 +1,82 @@
+
+@startuml gestor-envios-ejercicio6
+title Ejercicio 6 - Factoría de Métodos de Envío Logístico
+
+interface ServicioTransporte {
+    +calcularEnvio(datos: DatosEnvio): ResultadoEnvio
+}
+
+class CorreoPostal {
+    +calcularEnvio(datos: DatosEnvio): ResultadoEnvio
+}
+
+class EnvioExpreso {
+    +calcularEnvio(datos: DatosEnvio): ResultadoEnvio
+}
+
+class RetiroSucursal {
+    +calcularEnvio(datos: DatosEnvio): ResultadoEnvio
+}
+
+abstract class CreadorEnvio {
+    {abstract} +crearServicio(): ServicioTransporte
+    {abstract} +validarDestino(datos: DatosEnvio): void
+    +procesarEnvio(datos: DatosEnvio): ResultadoEnvio
+}
+
+class CreadorCorreo {
+    #crearServicio(): ServicioTransporte
+    #validarDestino(datos: DatosEnvio): void
+}
+
+class CreadorExpreso {
+    #crearServicio(): ServicioTransporte
+    #validarDestino(datos: DatosEnvio): void
+}
+
+class CreadorRetiro {
+    #crearServicio(): ServicioTransporte
+    #validarDestino(datos: DatosEnvio): void
+}
+
+class DatosEnvio {
+    -peso: double
+    -distancia: double
+    -zonaDestino: String
+    -sucursalDisponible: boolean
+    +getPeso(): double
+    +getDistancia(): double
+    +getZonaDestino(): String
+    +isSucursalDisponible(): boolean
+}
+
+class ResultadoEnvio {
+    -costoTotal: double
+    -tiempoEstimado: String
+    +getCostoTotal(): double
+    +getTiempoEstimado(): String
+    +mostrarResultado(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ServicioTransporte <|.. CorreoPostal
+ServicioTransporte <|.. EnvioExpreso
+ServicioTransporte <|.. RetiroSucursal
+
+CreadorEnvio <|-- CreadorCorreo
+CreadorEnvio <|-- CreadorExpreso
+CreadorEnvio <|-- CreadorRetiro
+
+CreadorEnvio ..> ServicioTransporte : crea
+CreadorEnvio ..> DatosEnvio : valida
+ServicioTransporte ..> DatosEnvio : utiliza
+ServicioTransporte ..> ResultadoEnvio : devuelve
+
+Main ..> CreadorEnvio : selecciona
+Main ..> DatosEnvio : construye
+Main ..> ResultadoEnvio : muestra
+
+@enduml
