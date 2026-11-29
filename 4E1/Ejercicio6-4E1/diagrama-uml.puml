@@ -1,0 +1,86 @@
+
+@startuml PanelCotizacionesBursatiles
+title Panel de Cotizaciones Bursátiles - Patrón Observer
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ObservadorCotizacion {
+    +actualizar(cotizacion: Cotizacion): void
+}
+
+interface SujetoCotizacion {
+    +registrarObservador(observador: ObservadorCotizacion): void
+    +eliminarObservador(observador: ObservadorCotizacion): void
+    +notificarObservadores(cotizacion: Cotizacion): void
+}
+
+class Cotizacion {
+    -simbolo: String
+    -precioAnterior: double
+    -precioActual: double
+    -variacionPorcentual: double
+    +Cotizacion(simbolo: String, precioAnterior: double, precioActual: double)
+    +getSimbolo(): String
+    +getPrecioAnterior(): double
+    +getPrecioActual(): double
+    +getVariacionPorcentual(): double
+    +toString(): String
+}
+
+class MercadoBursatil {
+    -precios: Map<String, Double>
+    -observadores: CopyOnWriteArrayList
+    +MercadoBursatil()
+    +registrarObservador(observador: ObservadorCotizacion): void
+    +eliminarObservador(observador: ObservadorCotizacion): void
+    +notificarObservadores(cotizacion: Cotizacion): void
+    +registrarActivo(simbolo: String, precioInicial: double): void
+    +actualizarPrecio(simbolo: String, nuevoPrecio: double): void
+}
+
+class GraficoCotizacion {
+    +actualizar(cotizacion: Cotizacion): void
+}
+
+class TablaResumen {
+    +actualizar(cotizacion: Cotizacion): void
+}
+
+class AlertaVolatilidad {
+    -UMBRAL_VOLATILIDAD: double
+    +actualizar(cotizacion: Cotizacion): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoCotizacion <|.. MercadoBursatil
+
+ObservadorCotizacion <|.. GraficoCotizacion
+ObservadorCotizacion <|.. TablaResumen
+ObservadorCotizacion <|.. AlertaVolatilidad
+
+MercadoBursatil "1" o-- "0..*" ObservadorCotizacion : notifica
+MercadoBursatil ..> Cotizacion : genera
+ObservadorCotizacion ..> Cotizacion : recibe
+
+Main ..> MercadoBursatil : crea y actualiza
+Main ..> GraficoCotizacion : registra
+Main ..> TablaResumen : registra
+Main ..> AlertaVolatilidad : registra
+
+note right of MercadoBursatil
+  Mantiene los precios de los activos
+  y la lista de observadores.
+  Calcula la variación porcentual
+  y distribuye las cotizaciones.
+end note
+
+note bottom of ObservadorCotizacion
+  Cada panel recibe la cotización
+  y actualiza su propia visualización.
+end note
+
+@enduml
