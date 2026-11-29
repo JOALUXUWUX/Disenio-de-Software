@@ -1,0 +1,60 @@
+
+@startuml
+
+class Prestamo {
+    - idEjemplar : String {final}
+    - socio : String {final}
+    - fecha : LocalDateTime {final}
+    + Prestamo(idEjemplar : String, socio : String)
+    + getIdEjemplar() : String
+    + getSocio() : String
+    + getFecha() : LocalDateTime
+    + toString() : String
+}
+
+class AdministradorPrestamos {
+    - {static} instancia : AdministradorPrestamos
+    - prestamosActivos : List<Prestamo> {final}
+    - AdministradorPrestamos()
+    + {static} getInstancia() : AdministradorPrestamos
+    + registrarPrestamo(idEjemplar : String, socio : String) : boolean
+    + registrarDevolucion(idEjemplar : String) : boolean
+    + consultarPrestamosPorSocio(socio : String) : List<Prestamo>
+    + obtenerPrestamosActivos() : List<Prestamo>
+}
+
+class Mostrador {
+    - nombre : String {final}
+    - administrador : AdministradorPrestamos {final}
+    + Mostrador(nombre : String)
+    + prestarEjemplar(idEjemplar : String, socio : String) : void
+    + devolverEjemplar(idEjemplar : String) : void
+    + consultarPrestamosSocio(socio : String) : void
+    + mostrarTodosLosPrestamos() : void
+}
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+AdministradorPrestamos "1" *-- "0..*" Prestamo : administra
+
+Mostrador "0..*" --> "1" AdministradorPrestamos : utiliza
+
+Main ..> Mostrador : crea
+Main ..> AdministradorPrestamos : comprueba
+
+note right of AdministradorPrestamos
+    Patron: Singleton Lazy
+    Constructor privado
+    Instancia unica compartida
+    Control de prestamos activos
+    Evita prestamos duplicados
+end note
+
+note bottom of Prestamo
+    Identifica un ejemplar fisico
+    Registra socio y fecha
+end note
+
+@enduml
