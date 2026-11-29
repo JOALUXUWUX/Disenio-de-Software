@@ -41,6 +41,11 @@ SISTEMA FUNCIONANDO:
 <img width="354" height="382" alt="image" src="https://github.com/user-attachments/assets/b6dc62d2-e01d-4c6e-aa58-b802eab450d9" />
 <img width="428" height="463" alt="image" src="https://github.com/user-attachments/assets/4a11e358-3f45-4450-b3f6-aae626b7039e" />
 
+DiagramaUML:
+
+<img width="1330" height="687" alt="diagramauml-Ejercicio_4___Exportador_de_Reportes_Financieros" src="https://github.com/user-attachments/assets/b39cdccd-2613-4820-8128-ddc2ae5d4b78" />
+
+
 main:
 
 <img width="678" height="656" alt="image" src="https://github.com/user-attachments/assets/7dd75a18-f43e-4bc7-8101-ddc0c98df7d8" />
