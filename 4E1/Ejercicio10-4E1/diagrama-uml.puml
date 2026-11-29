@@ -1,0 +1,122 @@
+
+@startuml SistemaRiesgosCumplimiento
+title Sistema Empresarial de Notificación de Riesgos y Cumplimiento Legal
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum NivelRiesgo {
+    BAJO
+    MEDIO
+    ALTO
+    CRITICO
+}
+
+class Cliente {
+    +id: String
+    +nombre: String
+    +nivelRiesgo: NivelRiesgo
+}
+
+class EventoRiesgo {
+    +idEvento: UUID
+    +idCliente: String
+    +nombreCliente: String
+    +riesgoAnterior: NivelRiesgo
+    +riesgoNuevo: NivelRiesgo
+    +fecha: LocalDateTime
+}
+
+interface ObservadorRiesgo {
+    +procesarEvento(evento: EventoRiesgo): void
+}
+
+class RegistroNotificacion {
+    +idEvento: UUID
+    +nombreObservador: String
+    +estado: EstadoNotificacion
+    +detalle: String
+    +fecha: LocalDateTime
+}
+
+enum EstadoNotificacion {
+    EXITOSA
+    INCIDENCIA
+}
+
+class AuditoriaNotificaciones {
+    -registros: ConcurrentLinkedQueue
+    +registrar(registro): void
+    +obtenerRegistros(): List
+    +obtenerRegistrosPorEvento(idEvento): List
+    +mostrarAuditoria(): void
+}
+
+class GestorRiesgos {
+    -clientes: ConcurrentHashMap
+    -observadores: CopyOnWriteArrayList
+    -auditoria: AuditoriaNotificaciones
+    +registrarCliente(cliente): void
+    +registrarObservador(observador): void
+    +eliminarObservador(observador): void
+    +modificarPerfilRiesgo(idCliente, nuevoRiesgo): void
+    +obtenerCliente(idCliente): Cliente
+    +obtenerAuditoria(): AuditoriaNotificaciones
+}
+
+class SistemaCumplimiento {
+    +procesarEvento(evento): void
+}
+
+class SistemaPrevencionLavado {
+    -simularIncidencia: boolean
+    +procesarEvento(evento): void
+}
+
+class SistemaReportesRegulatorios {
+    +procesarEvento(evento): void
+}
+
+class Main {
+    +main(args): void
+}
+
+Cliente --> NivelRiesgo
+EventoRiesgo --> NivelRiesgo
+RegistroNotificacion --> EstadoNotificacion
+
+ObservadorRiesgo <|.. SistemaCumplimiento
+ObservadorRiesgo <|.. SistemaPrevencionLavado
+ObservadorRiesgo <|.. SistemaReportesRegulatorios
+
+GestorRiesgos o-- "0..*" ObservadorRiesgo : administra
+GestorRiesgos --> AuditoriaNotificaciones : registra resultados
+GestorRiesgos ..> Cliente : administra perfiles
+GestorRiesgos ..> EventoRiesgo : genera
+GestorRiesgos ..> RegistroNotificacion : crea
+
+AuditoriaNotificaciones o-- "0..*" RegistroNotificacion : conserva
+RegistroNotificacion ..> EventoRiesgo : identifica evento
+
+SistemaCumplimiento ..> EventoRiesgo
+SistemaPrevencionLavado ..> EventoRiesgo
+SistemaReportesRegulatorios ..> EventoRiesgo
+
+Main ..> GestorRiesgos
+Main ..> AuditoriaNotificaciones
+Main ..> SistemaCumplimiento
+Main ..> SistemaPrevencionLavado
+Main ..> SistemaReportesRegulatorios
+
+note right of GestorRiesgos
+  Notificaciones secuenciales.
+  try-catch independiente por observador.
+  Lista segura ante modificaciones concurrentes.
+end note
+
+note right of AuditoriaNotificaciones
+  Registros inmutables.
+  Conserva éxitos e incidencias.
+end note
+
+@enduml
