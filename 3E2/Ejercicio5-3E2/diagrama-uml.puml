@@ -1,0 +1,55 @@
+
+@startuml
+title Generador de Enemigos - Factory Method
+
+abstract class Enemigo {
+    #salud: int
+    #danio: int
+    #velocidad: double
+    #comportamientoTactico: String
+    +Enemigo(salud: int, danio: int, velocidad: double, comportamientoTactico: String)
+    {abstract} +getTipo(): String
+    +mostrarInformacion(): void
+    +ejecutarTactica(): void
+}
+
+class SoldadoRaso {
+    +SoldadoRaso()
+    +getTipo(): String
+}
+
+class DroneCombate {
+    +DroneCombate()
+    +getTipo(): String
+}
+
+abstract class CreadorEnemigo {
+    {abstract} +crearEnemigo(): Enemigo
+    +generarEnemigo(): void
+}
+
+class CreadorSoldado {
+    +crearEnemigo(): Enemigo
+}
+
+class CreadorDrone {
+    +crearEnemigo(): Enemigo
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SoldadoRaso --|> Enemigo
+DroneCombate --|> Enemigo
+
+CreadorSoldado --|> CreadorEnemigo
+CreadorDrone --|> CreadorEnemigo
+
+CreadorEnemigo ..> Enemigo : crea y utiliza
+CreadorSoldado ..> SoldadoRaso : crea
+CreadorDrone ..> DroneCombate : crea
+
+Main ..> CreadorEnemigo : selecciona factoría
+
+@enduml
