@@ -1,0 +1,62 @@
+
+@startuml
+title Ejercicio 4 - Exportador de Reportes Financieros
+
+class RegistroFinanciero {
+    -concepto: String
+    -categoria: String
+    -monto: double
+    +RegistroFinanciero(concepto: String, categoria: String, monto: double)
+    +getConcepto(): String
+    +getCategoria(): String
+    +getMonto(): double
+}
+
+interface ExportadorReporte {
+    +validarDatos(registros: List<RegistroFinanciero>): boolean
+    +exportar(registros: List<RegistroFinanciero>): void
+}
+
+class ExportadorPDF {
+    +validarDatos(registros: List<RegistroFinanciero>): boolean
+    +exportar(registros: List<RegistroFinanciero>): void
+}
+
+class ExportadorCSV {
+    +validarDatos(registros: List<RegistroFinanciero>): boolean
+    +exportar(registros: List<RegistroFinanciero>): void
+}
+
+abstract class CreadorExportador {
+    {abstract} +crearExportador(): ExportadorReporte
+    +generarReporte(registros: List<RegistroFinanciero>): void
+}
+
+class CreadorPDF {
+    +crearExportador(): ExportadorReporte
+}
+
+class CreadorCSV {
+    +crearExportador(): ExportadorReporte
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ExportadorReporte <|.. ExportadorPDF
+ExportadorReporte <|.. ExportadorCSV
+
+CreadorExportador <|-- CreadorPDF
+CreadorExportador <|-- CreadorCSV
+
+CreadorPDF ..> ExportadorPDF : crea
+CreadorCSV ..> ExportadorCSV : crea
+
+CreadorExportador ..> ExportadorReporte : retorna
+ExportadorReporte ..> RegistroFinanciero : procesa
+
+Main ..> CreadorExportador : selecciona
+Main ..> RegistroFinanciero : ingresa datos
+
+@enduml
