@@ -34,6 +34,11 @@ SISTEMA FUNCIONANDO:
 
 <img width="342" height="449" alt="image" src="https://github.com/user-attachments/assets/b6806317-04f6-4887-97ef-a38890388f7f" />
 
+DiagramaUML:
+
+<img width="1114" height="1040" alt="diagrama-uml-Ejercicio_6___Factoría_de_Métodos_de_Pago" src="https://github.com/user-attachments/assets/498b4f66-b40a-4cf7-a600-69a8b9614578" />
+
+
 Main:
 
 <img width="704" height="620" alt="image" src="https://github.com/user-attachments/assets/aaa500a9-9e39-4dcc-88b8-6d7d8daa16b0" />
