@@ -30,11 +30,19 @@ También se incorporó una validación para impedir que se establezcan temas dif
 
 Código Clave:
 
-Sistema Funcionando:<img width="462" height="489" alt="image" src="https://github.com/user-attachments/assets/8f721862-c0b1-4b41-96d3-ad0cd6c49c08" /><img width="436" height="329" alt="image" src="https://github.com/user-attachments/assets/1a69c3d7-3071-4eed-8a38-c2701902e6d8" />
+Sistema Funcionando:
 
-Diagrama UML:<img width="485" height="576" alt="diagrama-uml" src="https://github.com/user-attachments/assets/864d37c3-20a9-46a1-9080-f934fa28e9eb" />
+<img width="462" height="489" alt="image" src="https://github.com/user-attachments/assets/8f721862-c0b1-4b41-96d3-ad0cd6c49c08" /><img width="436" height="329" alt="image" src="https://github.com/user-attachments/assets/1a69c3d7-3071-4eed-8a38-c2701902e6d8" />
 
-GestorTemas:<img width="706" height="617" alt="image" src="https://github.com/user-attachments/assets/b24d904b-674b-4228-9cf4-414cada43497" /><img width="917" height="534" alt="image" src="https://github.com/user-attachments/assets/7c9b8fba-342b-4937-9252-fc08f1e5d291" /><img width="653" height="498" alt="image" src="https://github.com/user-attachments/assets/4bcb1052-5f58-423f-95c4-af35846d3fcd" />
+Diagrama UML:
 
-Main:<img width="993" height="611" alt="image" src="https://github.com/user-attachments/assets/9bfcd60d-bb7a-4e77-a999-2851e0cc5904" />
+<img width="485" height="576" alt="diagrama-uml" src="https://github.com/user-attachments/assets/864d37c3-20a9-46a1-9080-f934fa28e9eb" />
+
+GestorTemas:
+
+<img width="706" height="617" alt="image" src="https://github.com/user-attachments/assets/b24d904b-674b-4228-9cf4-414cada43497" /><img width="917" height="534" alt="image" src="https://github.com/user-attachments/assets/7c9b8fba-342b-4937-9252-fc08f1e5d291" /><img width="653" height="498" alt="image" src="https://github.com/user-attachments/assets/4bcb1052-5f58-423f-95c4-af35846d3fcd" />
+
+Main:
+
+<img width="993" height="611" alt="image" src="https://github.com/user-attachments/assets/9bfcd60d-bb7a-4e77-a999-2851e0cc5904" />
 <img width="750" height="243" alt="image" src="https://github.com/user-attachments/assets/ee6e6b04-960e-4c8c-bbe1-2a54026408f4" />
