@@ -1,0 +1,52 @@
+
+@startuml
+title Ejercicio 7 - Generador Central de Numeros de Atencion
+
+class GeneradorNumeros <<Singleton>> {
+    - instancia : GeneradorNumeros
+    - ultimoNumero : int
+    - historial : List<RegistroAtencion>
+    - GeneradorNumeros()
+    + getInstancia() : GeneradorNumeros
+    + generarNumero(terminal : String) : int
+    + getUltimoNumero() : int
+    + getHistorial() : List<RegistroAtencion>
+    + mostrarHistorial() : void
+}
+
+class RegistroAtencion {
+    - numero : int
+    - terminal : String
+    - fechaHora : LocalDateTime
+    + RegistroAtencion(numero : int, terminal : String)
+    + getNumero() : int
+    + getTerminal() : String
+    + getFechaHora() : LocalDateTime
+    + toString() : String
+}
+
+class TerminalAtencion {
+    - nombre : String
+    - generador : GeneradorNumeros
+    + TerminalAtencion(nombre : String)
+    + solicitarNumero() : void
+    + getNombre() : String
+}
+
+class Main {
+    + main(args : String[]) : void
+}
+
+TerminalAtencion --> GeneradorNumeros : solicita numeros
+GeneradorNumeros "1" *-- "0..*" RegistroAtencion : historial
+Main ..> TerminalAtencion : crea 3 terminales
+Main ..> GeneradorNumeros : consulta
+
+note right of GeneradorNumeros
+  Singleton Lazy
+  Constructor privado
+  Instancia unica
+  Contador centralizado
+end note
+
+@enduml
