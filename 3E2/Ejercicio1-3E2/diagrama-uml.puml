@@ -1,0 +1,52 @@
+
+@startuml
+title Generador Básico de Perfiles de Usuario
+
+interface PerfilUsuario {
+    +getRol(): String
+    +getPermisos(): List<String>
+    +mostrarPerfil(): void
+}
+
+class PerfilEstudiante {
+    +getRol(): String
+    +getPermisos(): List<String>
+    +mostrarPerfil(): void
+}
+
+class PerfilDocente {
+    +getRol(): String
+    +getPermisos(): List<String>
+    +mostrarPerfil(): void
+}
+
+abstract class CreadorPerfil {
+    {abstract} +crearPerfil(): PerfilUsuario
+    +registrarUsuario(): void
+}
+
+class CreadorEstudiante {
+    +crearPerfil(): PerfilUsuario
+}
+
+class CreadorDocente {
+    +crearPerfil(): PerfilUsuario
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+PerfilUsuario <|.. PerfilEstudiante
+PerfilUsuario <|.. PerfilDocente
+
+CreadorPerfil <|-- CreadorEstudiante
+CreadorPerfil <|-- CreadorDocente
+
+CreadorEstudiante ..> PerfilEstudiante : crea
+CreadorDocente ..> PerfilDocente : crea
+
+CreadorPerfil ..> PerfilUsuario : utiliza
+Main ..> CreadorPerfil : selecciona
+
+@enduml
