@@ -37,6 +37,11 @@ SISTEMA FUNCIONANDO:
 
 <img width="530" height="336" alt="image" src="https://github.com/user-attachments/assets/e6156a58-9ca4-4b17-a559-12a38355006c" />
 
+DiagramaUML:
+
+<img width="1266" height="601" alt="diagrama-uml-Ejercicio_7___Generador_de_Interfaz_Adaptativa" src="https://github.com/user-attachments/assets/fc2eec24-fd3d-452d-95ac-2efd9a581dc1" />
+
+
 MAIN:
 
 <img width="650" height="607" alt="image" src="https://github.com/user-attachments/assets/a94d5a27-82de-43de-a25a-b94170833a0c" />
