@@ -1,0 +1,68 @@
+
+@startuml
+
+class ConfiguracionHospital {
+    - {static} instancia : ConfiguracionHospital
+    - nombreHospital : String
+    - horarioApertura : LocalTime
+    - horarioCierre : LocalTime
+    - duracionTurnos : int
+    - ConfiguracionHospital()
+    + {static} getInstancia() : ConfiguracionHospital
+    + getNombreHospital() : String
+    + getHorarioApertura() : LocalTime
+    + getHorarioCierre() : LocalTime
+    + getDuracionTurnos() : int
+    + setNombreHospital(nombreHospital : String) : void
+    + setHorarioApertura(horarioApertura : LocalTime) : void
+    + setHorarioCierre(horarioCierre : LocalTime) : void
+    + setDuracionTurnos(duracionTurnos : int) : void
+    + mostrarConfiguracion() : void
+}
+
+class ModuloRecepcion {
+    - configuracion : ConfiguracionHospital {final}
+    + ModuloRecepcion()
+    + consultarConfiguracion() : void
+    + modificarNombre(nombre : String) : void
+    + modificarHorario(apertura : LocalTime, cierre : LocalTime) : void
+    + modificarDuracionTurnos(minutos : int) : void
+}
+
+class ModuloConsultorios {
+    - configuracion : ConfiguracionHospital {final}
+    + ModuloConsultorios()
+    + consultarConfiguracion() : void
+    + consultarDuracionTurnos() : void
+}
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+ModuloRecepcion "0..*" --> "1" ConfiguracionHospital : utiliza
+ModuloConsultorios "0..*" --> "1" ConfiguracionHospital : utiliza
+
+Main ..> ModuloRecepcion : crea
+Main ..> ModuloConsultorios : crea
+Main ..> ConfiguracionHospital : verifica
+
+note right of ConfiguracionHospital
+    Patron: Singleton Lazy
+    Constructor privado
+    Inicializacion diferida
+    getInstancia() sincronizado
+    Valida los parametros
+end note
+
+note bottom of ModuloRecepcion
+    Consulta y modifica
+    la configuracion compartida
+end note
+
+note bottom of ModuloConsultorios
+    Consulta los mismos
+    parametros del hospital
+end note
+
+@enduml
