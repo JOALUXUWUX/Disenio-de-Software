@@ -1,0 +1,96 @@
+
+@startuml
+title Ejercicio 5 - Generador de Personajes
+
+interface Arma {
+    +getNombre(): String
+    +usar(): void
+}
+
+class Espada
+class BastonMagico
+class Arco
+
+interface Personaje {
+    +getNombre(): String
+    +getVida(): int
+    +getAtaque(): int
+    +getDefensa(): int
+    +getArma(): Arma
+    +mostrarInformacion(): void
+}
+
+class Guerrero {
+    -vida: int
+    -ataque: int
+    -defensa: int
+    -arma: Arma
+}
+
+class Mago {
+    -vida: int
+    -ataque: int
+    -defensa: int
+    -arma: Arma
+}
+
+class Arquero {
+    -vida: int
+    -ataque: int
+    -defensa: int
+    -arma: Arma
+}
+
+abstract class CreadorPersonaje {
+    {abstract} +crearPersonaje(): Personaje
+}
+
+class CreadorGuerrero {
+    +crearPersonaje(): Personaje
+}
+
+class CreadorMago {
+    +crearPersonaje(): Personaje
+}
+
+class CreadorArquero {
+    +crearPersonaje(): Personaje
+}
+
+class FabricaPersonajes {
+    +obtenerCreador(tipo: int): CreadorPersonaje
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+Arma <|.. Espada
+Arma <|.. BastonMagico
+Arma <|.. Arco
+
+Personaje <|.. Guerrero
+Personaje <|.. Mago
+Personaje <|.. Arquero
+
+CreadorPersonaje <|-- CreadorGuerrero
+CreadorPersonaje <|-- CreadorMago
+CreadorPersonaje <|-- CreadorArquero
+
+CreadorGuerrero ..> Guerrero : crea
+CreadorMago ..> Mago : crea
+CreadorArquero ..> Arquero : crea
+
+Guerrero --> Arma : posee
+Mago --> Arma : posee
+Arquero --> Arma : posee
+
+Guerrero ..> Espada : equipa
+Mago ..> BastonMagico : equipa
+Arquero ..> Arco : equipa
+
+FabricaPersonajes ..> CreadorPersonaje : selecciona
+Main ..> FabricaPersonajes : solicita
+Main ..> Personaje : utiliza
+
+@enduml
