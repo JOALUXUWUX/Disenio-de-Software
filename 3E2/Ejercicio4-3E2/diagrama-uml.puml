@@ -1,0 +1,66 @@
+
+@startuml
+title Generador de Facturas Comerciales - Factory Method
+
+interface GeneradorComprobante {
+    +generar(datos: DatosComprobante): void
+}
+
+class DatosComprobante {
+    -producto: String
+    -cantidad: int
+    -precioUnitario: BigDecimal
+    -porcentajeImpuesto: BigDecimal
+    +getProducto(): String
+    +getCantidad(): int
+    +getPrecioUnitario(): BigDecimal
+    +getPorcentajeImpuesto(): BigDecimal
+}
+
+class GeneradorFacturaPDF {
+    +generar(datos: DatosComprobante): void
+    -formatear(importe: BigDecimal): String
+    -generarArchivoPDF(lineas: List<String>): void
+    -normalizar(texto: String): String
+}
+
+class GeneradorTicket {
+    +generar(datos: DatosComprobante): void
+    -formatear(importe: BigDecimal): String
+}
+
+abstract class CreadorComprobante {
+    {abstract} #crearGenerador(): GeneradorComprobante
+    +generarComprobante(datos: DatosComprobante): void
+    -validarDatos(datos: DatosComprobante): void
+}
+
+class CreadorFacturaPDF {
+    #crearGenerador(): GeneradorComprobante
+}
+
+class CreadorTicket {
+    #crearGenerador(): GeneradorComprobante
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+GeneradorFacturaPDF ..|> GeneradorComprobante
+GeneradorTicket ..|> GeneradorComprobante
+
+CreadorFacturaPDF --|> CreadorComprobante
+CreadorTicket --|> CreadorComprobante
+
+CreadorComprobante ..> GeneradorComprobante : crea y utiliza
+CreadorComprobante ..> DatosComprobante : valida
+GeneradorComprobante ..> DatosComprobante : recibe
+
+CreadorFacturaPDF ..> GeneradorFacturaPDF : crea
+CreadorTicket ..> GeneradorTicket : crea
+
+Main ..> CreadorComprobante : selecciona factoría
+Main ..> DatosComprobante : construye
+
+@enduml
