@@ -1,0 +1,69 @@
+
+@startuml
+
+class Reserva {
+    - idSocio : String {final}
+    - fecha : LocalDateTime {final}
+    + Reserva(idSocio : String)
+    + getIdSocio() : String
+    + getFecha() : LocalDateTime
+    + toString() : String
+}
+
+class GestorReservas {
+    - {static} CAPACIDAD_MAXIMA : int
+    - {static} instanciaHolder : InstanciaHolder
+    - reservasActivas : List<Reserva> {final}
+    - GestorReservas()
+    + {static} getInstancia() : GestorReservas
+    + registrarReserva(idSocio : String) : boolean
+    + cancelarReserva(idSocio : String) : boolean
+    + consultarLugaresDisponibles() : int
+    + consultarReservasActivas() : List<Reserva>
+    + mostrarEstado() : void
+}
+
+class InstanciaHolder <<static nested>> {
+    - {static} INSTANCIA : GestorReservas
+}
+
+class PuestoAtencion {
+    - idSocio : String {final}
+    - gestor : GestorReservas {final}
+    - cancelar : boolean {final}
+    + PuestoAtencion(idSocio : String)
+    + PuestoAtencion(idSocio : String, cancelar : boolean)
+    + run() : void
+}
+
+class Main {
+    + {static} main(args : String[]) : void
+}
+
+GestorReservas "1" *-- "0..10" Reserva : administra
+PuestoAtencion "0..*" --> "1" GestorReservas : utiliza
+GestorReservas +-- InstanciaHolder : contiene
+Main ..> PuestoAtencion : crea
+Main ..> GestorReservas : consulta
+Main ..> ExecutorService : utiliza
+Main ..> CountDownLatch : coordina
+
+note right of GestorReservas
+    Patron: Singleton Thread-Safe
+    Inicializacion Lazy
+    Metodos sincronizados
+    Capacidad maxima: 10 lugares
+    Control de reservas duplicadas
+end note
+
+note bottom of InstanciaHolder
+    Inicializacion segura
+    mediante Initialization-on-demand holder
+end note
+
+note bottom of Reserva
+    Identifica al socio
+    y registra la fecha
+end note
+
+@enduml
