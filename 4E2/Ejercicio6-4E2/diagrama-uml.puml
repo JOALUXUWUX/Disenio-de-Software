@@ -1,0 +1,97 @@
+
+@startuml panel-financiero-divisas-ejercicio6
+
+title Ejercicio 6 - Panel Financiero de Variación de Divisas
+
+interface ObservadorCotizacion {
+    +actualizarCotizacion(cotizacion: Cotizacion): void
+}
+
+interface SujetoCotizacion {
+    +registrarObservador(observador: ObservadorCotizacion): void
+    +eliminarObservador(observador: ObservadorCotizacion): void
+    +notificarObservadores(cotizacion: Cotizacion): void
+}
+
+class Cotizacion {
+    -divisa: String
+    -precioAnterior: BigDecimal
+    -precioActual: BigDecimal
+    -variacionPorcentual: BigDecimal
+    +Cotizacion(divisa: String, precioAnterior: BigDecimal, precioActual: BigDecimal)
+    +getDivisa(): String
+    +getPrecioAnterior(): BigDecimal
+    +getPrecioActual(): BigDecimal
+    +getVariacionPorcentual(): BigDecimal
+    +toString(): String
+}
+
+class MercadoDivisas {
+    -cotizaciones: ConcurrentHashMap<String, BigDecimal>
+    -observadores: CopyOnWriteArrayList<ObservadorCotizacion>
+    +MercadoDivisas()
+    +registrarDivisa(divisa: String, precioInicial: BigDecimal): void
+    +registrarObservador(observador: ObservadorCotizacion): void
+    +eliminarObservador(observador: ObservadorCotizacion): void
+    +notificarObservadores(cotizacion: Cotizacion): void
+    +actualizarCotizacion(divisa: String, nuevoPrecio: BigDecimal): void
+    +obtenerCotizacion(divisa: String): BigDecimal
+}
+
+class GraficoTendencia {
+    -historial: List<Cotizacion>
+    +GraficoTendencia()
+    +actualizarCotizacion(cotizacion: Cotizacion): void
+    +mostrarHistorial(): void
+}
+
+class TablaConversion {
+    -precios: ConcurrentHashMap<String, BigDecimal>
+    +TablaConversion()
+    +actualizarCotizacion(cotizacion: Cotizacion): void
+    +mostrarCotizaciones(): void
+}
+
+class AlarmaLimite {
+    -limites: Map<String, BigDecimal>
+    +AlarmaLimite()
+    +configurarLimite(divisa: String, limite: BigDecimal): void
+    +actualizarCotizacion(cotizacion: Cotizacion): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoCotizacion <|.. MercadoDivisas
+ObservadorCotizacion <|.. GraficoTendencia
+ObservadorCotizacion <|.. TablaConversion
+ObservadorCotizacion <|.. AlarmaLimite
+
+MercadoDivisas "1" o-- "0..*" ObservadorCotizacion : notifica
+MercadoDivisas ..> Cotizacion : crea
+ObservadorCotizacion ..> Cotizacion : recibe
+
+GraficoTendencia "1" *-- "0..*" Cotizacion : historial
+TablaConversion ..> Cotizacion : procesa
+AlarmaLimite ..> Cotizacion : evalúa
+
+Main ..> MercadoDivisas : configura
+Main ..> GraficoTendencia : registra
+Main ..> TablaConversion : registra
+Main ..> AlarmaLimite : registra
+
+note right of MercadoDivisas
+  Punto centralizado de notificaciones.
+  Administra las cotizaciones.
+  Utiliza CopyOnWriteArrayList
+  para gestionar suscriptores.
+end note
+
+note bottom of Cotizacion
+  Objeto inmutable que contiene
+  los datos de cada actualización
+  y su variación porcentual.
+end note
+
+@enduml
