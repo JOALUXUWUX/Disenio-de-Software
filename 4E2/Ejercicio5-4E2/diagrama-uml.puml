@@ -1,0 +1,73 @@
+
+@startuml automatizacion-domotica-ejercicio5
+
+title Ejercicio 5 - Automatización de Persianas según Sensor de Luz Solar
+
+interface ObservadorLuminosidad {
+    +actualizarLuminosidad(nivelLuminosidad: int): void
+}
+
+class SensorFotoelectrico {
+    -nivelLuminosidad: int
+    -observadores: CopyOnWriteArrayList<ObservadorLuminosidad>
+    +SensorFotoelectrico(nivelInicial: int)
+    +registrarObservador(observador: ObservadorLuminosidad): void
+    +eliminarObservador(observador: ObservadorLuminosidad): void
+    +cambiarLuminosidad(nuevoNivel: int): void
+    -notificarObservadores(): void
+    +getNivelLuminosidad(): int
+}
+
+class PersianaAutomatica {
+    -ubicacion: String
+    -estado: EstadoPersiana
+    +PersianaAutomatica(ubicacion: String)
+    +actualizarLuminosidad(nivelLuminosidad: int): void
+    +getEstado(): EstadoPersiana
+}
+
+class SistemaIluminacion {
+    -intensidadLuces: int
+    +SistemaIluminacion()
+    +actualizarLuminosidad(nivelLuminosidad: int): void
+    +getIntensidadLuces(): int
+}
+
+class PanelDomotico {
+    +actualizarLuminosidad(nivelLuminosidad: int): void
+}
+
+enum EstadoPersiana {
+    ABIERTA
+    PARCIAL
+    CERRADA
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ObservadorLuminosidad <|.. PersianaAutomatica
+ObservadorLuminosidad <|.. SistemaIluminacion
+ObservadorLuminosidad <|.. PanelDomotico
+
+SensorFotoelectrico "1" o-- "0..*" ObservadorLuminosidad : notifica
+
+PersianaAutomatica --> EstadoPersiana : utiliza
+Main ..> SensorFotoelectrico : crea y configura
+Main ..> PersianaAutomatica : registra
+Main ..> SistemaIluminacion : registra
+Main ..> PanelDomotico : registra
+
+note right of SensorFotoelectrico
+  Mantiene una colección de observadores.
+  Notifica cuando cambia la luminosidad.
+  No conoce las clases concretas.
+end note
+
+note bottom of ObservadorLuminosidad
+  Los dispositivos implementan
+  el mismo contrato de actualización.
+end note
+
+@enduml
