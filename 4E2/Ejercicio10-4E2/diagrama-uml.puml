@@ -1,0 +1,117 @@
+
+@startuml
+title Ejercicio 10 - Sistema Empresarial de Cumplimiento Normativo y Auditoría de Riesgos
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum NivelRiesgo {
+    BAJO
+    MEDIO
+    ALTO
+    CRITICO
+}
+
+class CuentaCorporativa {
+    - identificador: String
+    - titular: String
+    - nivelRiesgo: NivelRiesgo
+    + getIdentificador(): String
+    + getTitular(): String
+    + getNivelRiesgo(): NivelRiesgo
+    ~ cambiarNivelRiesgo(nuevoNivel: NivelRiesgo): void
+}
+
+class EventoRiesgo <<record>> {
+    + identificadorCuenta: String
+    + titular: String
+    + nivelAnterior: NivelRiesgo
+    + nivelNuevo: NivelRiesgo
+    + fecha: LocalDateTime
+}
+
+interface ObservadorRiesgo {
+    + obtenerNombre(): String
+    + actualizar(evento: EventoRiesgo): void
+}
+
+class RegistroAuditoria <<record>> {
+    + sistemaNotificado: String
+    + identificadorCuenta: String
+    + nivelNuevo: NivelRiesgo
+    + exitoso: boolean
+    + detalle: String
+    + fecha: LocalDateTime
+}
+
+class AuditoriaNotificaciones {
+    - registros: CopyOnWriteArrayList<RegistroAuditoria>
+    + registrar(registro: RegistroAuditoria): void
+    + obtenerRegistros(): List<RegistroAuditoria>
+    + mostrarAuditoria(): void
+}
+
+class GestorRiesgos {
+    - observadores: CopyOnWriteArrayList<ObservadorRiesgo>
+    - auditoria: AuditoriaNotificaciones
+    + agregarObservador(observador: ObservadorRiesgo): void
+    + eliminarObservador(observador: ObservadorRiesgo): void
+    + modificarNivelRiesgo(cuenta: CuentaCorporativa, nuevoNivel: NivelRiesgo): void
+    - notificarObservador(observador: ObservadorRiesgo, evento: EventoRiesgo): void
+}
+
+class SistemaPrevencionLavado {
+    + obtenerNombre(): String
+    + actualizar(evento: EventoRiesgo): void
+}
+
+class SistemaAnalisisLegal {
+    - simularFallo: boolean
+    + obtenerNombre(): String
+    + actualizar(evento: EventoRiesgo): void
+}
+
+class SistemaReportesRegulatorios {
+    + obtenerNombre(): String
+    + actualizar(evento: EventoRiesgo): void
+}
+
+class Main {
+    + main(args: String[]): void
+}
+
+ObservadorRiesgo <|.. SistemaPrevencionLavado
+ObservadorRiesgo <|.. SistemaAnalisisLegal
+ObservadorRiesgo <|.. SistemaReportesRegulatorios
+
+GestorRiesgos o-- "0..*" ObservadorRiesgo : administra
+GestorRiesgos --> AuditoriaNotificaciones : registra resultados
+GestorRiesgos ..> CuentaCorporativa : modifica
+GestorRiesgos ..> EventoRiesgo : genera
+GestorRiesgos ..> RegistroAuditoria : crea
+
+CuentaCorporativa --> NivelRiesgo
+EventoRiesgo --> NivelRiesgo
+RegistroAuditoria --> NivelRiesgo
+
+AuditoriaNotificaciones o-- "0..*" RegistroAuditoria : conserva
+
+ObservadorRiesgo ..> EventoRiesgo : recibe
+
+Main ..> GestorRiesgos : configura
+Main ..> CuentaCorporativa : crea
+Main ..> AuditoriaNotificaciones : consulta
+
+note right of GestorRiesgos
+  Notificaciones secuenciales.
+  Cada observador tiene su propio try-catch.
+  Una falla no detiene a los siguientes.
+  Lista segura para concurrencia.
+end note
+
+note bottom of AuditoriaNotificaciones
+  Registros inmutables.
+  Historial consultable y no modificable.
+end note
+
+@enduml
