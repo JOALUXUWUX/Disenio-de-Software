@@ -1,0 +1,62 @@
+
+@startuml MarcadorPuntuacion
+title Ejercicio 3 - Marcador de Puntuación
+
+interface ObservadorPuntuacion {
+    +actualizarPuntuacion(puntuacion: int): void
+}
+
+interface SistemaPuntuacion {
+    +registrarObservador(observador: ObservadorPuntuacion): void
+    +eliminarObservador(observador: ObservadorPuntuacion): void
+    +notificarObservadores(): void
+}
+
+class MarcadorJugador {
+    -puntuacion: int
+    -observadores: CopyOnWriteArrayList<ObservadorPuntuacion>
+    +MarcadorJugador()
+    +sumarPuntos(puntos: int): void
+    +getPuntuacion(): int
+    +registrarObservador(observador: ObservadorPuntuacion): void
+    +eliminarObservador(observador: ObservadorPuntuacion): void
+    +notificarObservadores(): void
+}
+
+class PantallaJuego {
+    +actualizarPuntuacion(puntuacion: int): void
+}
+
+class RegistroRecords {
+    -puntuacionActual: int
+    -historial: List<String>
+    +actualizarPuntuacion(puntuacion: int): void
+    +finalizarNivel(nivel: int): void
+    +mostrarHistorial(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SistemaPuntuacion <|.. MarcadorJugador
+ObservadorPuntuacion <|.. PantallaJuego
+ObservadorPuntuacion <|.. RegistroRecords
+
+MarcadorJugador "1" o-- "0..*" ObservadorPuntuacion : observadores
+Main ..> MarcadorJugador : crea y administra
+Main ..> PantallaJuego : registra
+Main ..> RegistroRecords : registra y consulta
+
+note right of MarcadorJugador
+  Sujeto observable:
+  mantiene la puntuación
+  y notifica al sumar puntos.
+end note
+
+note bottom of RegistroRecords
+  Guarda la puntuación recibida
+  al finalizar cada nivel.
+end note
+
+@enduml
