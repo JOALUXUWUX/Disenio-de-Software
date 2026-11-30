@@ -1,0 +1,103 @@
+@startuml
+title Motor Asincrono de Eventos para Monitoreo de Servidores
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum TipoAlerta {
+    CPU
+    MEMORIA
+    DISCO
+}
+
+class EventoSistema {
+    +tipo: TipoAlerta
+    +codigoSeveridad: int
+    +descripcion: String
+    +fecha: LocalDateTime
+    +toString(): String
+}
+
+interface ObservadorAlerta {
+    +recibirEvento(evento: EventoSistema): void
+}
+
+class BusEventos {
+    -suscripciones: ConcurrentHashMap<TipoAlerta, CopyOnWriteArrayList<ObservadorAlerta>>
+    -ejecutor: ExecutorService
+    -cerrado: boolean
+    +BusEventos(cantidadHilos: int)
+    +suscribir(tipo: TipoAlerta, observador: ObservadorAlerta): void
+    +cancelarSuscripcion(tipo: TipoAlerta, observador: ObservadorAlerta): void
+    +publicar(evento: EventoSistema): void
+    -verificarAbierto(): void
+    +close(): void
+}
+
+class NodoMonitoreo {
+    -nombre: String
+    -bus: BusEventos
+    +NodoMonitoreo(nombre: String, bus: BusEventos)
+    +detectarIncidencia(tipo: TipoAlerta, severidad: int, descripcion: String): void
+}
+
+class ServicioContingencia {
+    -nombre: String
+    +ServicioContingencia(nombre: String)
+    +recibirEvento(evento: EventoSistema): void
+}
+
+class ServicioRegistro {
+    -nombre: String
+    -eventosRegistrados: AtomicInteger
+    +ServicioRegistro(nombre: String)
+    +recibirEvento(evento: EventoSistema): void
+    +mostrarResumen(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ObservadorAlerta <|.. ServicioContingencia
+ObservadorAlerta <|.. ServicioRegistro
+
+BusEventos "1" o-- "0..*" ObservadorAlerta : suscripciones
+BusEventos ..> TipoAlerta : indexa por
+BusEventos ..> EventoSistema : distribuye
+BusEventos ..> ExecutorService : ejecuta tareas
+
+EventoSistema --> TipoAlerta : clasifica
+
+NodoMonitoreo --> BusEventos : publica eventos
+NodoMonitoreo ..> EventoSistema : genera
+
+ObservadorAlerta ..> EventoSistema : recibe
+
+Main ..> BusEventos : crea y configura
+Main ..> NodoMonitoreo : crea
+Main ..> ServicioContingencia : registra
+Main ..> ServicioRegistro : registra
+
+note right of BusEventos
+  Centraliza el enrutamiento.
+  Busca observadores por categoría.
+  Ejecuta cada notificación
+  de forma asíncrona.
+  Aísla excepciones individuales.
+end note
+
+note bottom of ObservadorAlerta
+  Los servicios implementan
+  una interfaz común.
+  El bus no conoce sus
+  implementaciones concretas.
+end note
+
+note bottom of ServicioRegistro
+  Utiliza AtomicInteger
+  para contar eventos procesados
+  desde distintos hilos.
+end note
+
+@enduml
