@@ -1,0 +1,64 @@
+
+@startuml
+title Ejercicio 2 - Indicador de Estado de Conexión de Red
+
+enum EstadoConexion {
+    CONECTADO
+    DESCONECTADO
+    INTERMITENTE
+}
+
+interface ObservadorConexion {
+    +actualizarEstado(estado: EstadoConexion): void
+}
+
+class MonitorRed {
+    -estado: EstadoConexion
+    -observadores: CopyOnWriteArrayList<ObservadorConexion>
+    +MonitorRed(estadoInicial: EstadoConexion)
+    +agregarObservador(observador: ObservadorConexion): void
+    +eliminarObservador(observador: ObservadorConexion): void
+    +cambiarEstado(nuevoEstado: EstadoConexion): void
+    -notificarObservadores(): void
+}
+
+class IconoConexion {
+    +actualizarEstado(estado: EstadoConexion): void
+}
+
+class BarraEstado {
+    +actualizarEstado(estado: EstadoConexion): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+MonitorRed "1" o-- "0..*" ObservadorConexion : notifica
+MonitorRed ..> EstadoConexion : utiliza
+ObservadorConexion ..> EstadoConexion : recibe
+IconoConexion ..|> ObservadorConexion : implementa
+BarraEstado ..|> ObservadorConexion : implementa
+Main ..> MonitorRed : crea y configura
+Main ..> IconoConexion : registra
+Main ..> BarraEstado : registra
+Main ..> EstadoConexion : establece estados
+
+note right of MonitorRed
+  Mantiene una colección privada
+  de observadores.
+  Notifica solamente cuando
+  cambia el estado de conexión.
+end note
+
+note bottom of IconoConexion
+  Representa el estado mediante
+  un icono simulado.
+end note
+
+note bottom of BarraEstado
+  Muestra un mensaje de texto
+  con el estado de la conexión.
+end note
+
+@enduml
