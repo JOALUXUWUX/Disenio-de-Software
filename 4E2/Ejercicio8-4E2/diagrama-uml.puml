@@ -1,0 +1,84 @@
+@startuml
+title Refactorización de Inventario - Patrón Observer
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ObservadorInventario {
+    +actualizarStock(evento: EventoStock): void
+}
+
+interface SujetoInventario {
+    +registrarObservador(observador: ObservadorInventario): void
+    +eliminarObservador(observador: ObservadorInventario): void
+    +notificarObservadores(evento: EventoStock): void
+}
+
+class EventoStock {
+    +nombreProducto: String
+    +stockAnterior: int
+    +stockNuevo: int
+    +cantidadModificada: int
+    +tipoOperacion: String
+    +fecha: LocalDateTime
+    +toString(): String
+}
+
+class Inventario {
+    -nombreProducto: String
+    -stock: int
+    -observadores: CopyOnWriteArrayList<ObservadorInventario>
+    +Inventario(nombreProducto: String, stockInicial: int)
+    +registrarObservador(observador: ObservadorInventario): void
+    +eliminarObservador(observador: ObservadorInventario): void
+    +notificarObservadores(evento: EventoStock): void
+    +ingresarStock(cantidad: int): void
+    +retirarStock(cantidad: int): void
+    +getStock(): int
+    +getNombreProducto(): String
+}
+
+class ModuloFacturacion {
+    +actualizarStock(evento: EventoStock): void
+}
+
+class ModuloEstadisticas {
+    -cantidadMovimientos: int
+    -totalIngresos: int
+    -totalRetiros: int
+    +actualizarStock(evento: EventoStock): void
+    +mostrarResumen(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+ObservadorInventario <|.. ModuloFacturacion
+ObservadorInventario <|.. ModuloEstadisticas
+
+SujetoInventario <|.. Inventario
+
+Inventario "1" o-- "0..*" ObservadorInventario : observadores
+Inventario ..> EventoStock : genera
+ObservadorInventario ..> EventoStock : recibe
+
+Main ..> Inventario : crea y utiliza
+Main ..> ModuloFacturacion : registra
+Main ..> ModuloEstadisticas : registra
+
+note right of Inventario
+  Gestiona exclusivamente
+  el stock del producto.
+
+  No conoce las clases concretas
+  de los módulos observadores.
+end note
+
+note bottom of ObservadorInventario
+  Interfaz abstracta que permite
+  incorporar nuevos receptores
+  sin modificar Inventario.
+end note
+
+@enduml
