@@ -1,0 +1,87 @@
+@startuml
+title Sistema de Suscripción a Canales de Video Streaming
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface ObservadorVideo {
+    +recibirNotificacion(video: Video): void
+}
+
+class Video {
+    -idCanal: String
+    -titulo: String
+    -descripcion: String
+    -fechaPublicacion: LocalDateTime
+    +toString(): String
+}
+
+class Canal {
+    -id: String
+    -nombre: String
+    -creador: String
+    -seguidores: CopyOnWriteArrayList<ObservadorVideo>
+    +agregarSeguidor(observador: ObservadorVideo): void
+    +eliminarSeguidor(observador: ObservadorVideo): void
+    +notificarSeguidores(video: Video): void
+    +getId(): String
+    +getNombre(): String
+    +getCantidadSeguidores(): int
+}
+
+class GestorCanales {
+    -canales: ConcurrentHashMap<String, Canal>
+    +registrarCanal(canal: Canal): void
+    +suscribirUsuario(idCanal: String, usuario: ObservadorVideo): void
+    +cancelarSuscripcion(idCanal: String, usuario: ObservadorVideo): void
+    +publicarVideo(idCanal: String, titulo: String, descripcion: String): void
+    +buscarCanal(idCanal: String): Canal
+    +mostrarCanales(): void
+}
+
+class Usuario {
+    -id: String
+    -nombre: String
+    -gestor: GestorCanales
+    +suscribirse(idCanal: String): void
+    +cancelarSuscripcion(idCanal: String): void
+    +recibirNotificacion(video: Video): void
+}
+
+class CreadorContenido {
+    -nombre: String
+    -idCanal: String
+    -gestor: GestorCanales
+    +publicarVideo(titulo: String, descripcion: String): void
+}
+
+ObservadorVideo <|.. Usuario
+
+Canal "1" o-- "0..*" ObservadorVideo : seguidores
+Canal ..> Video : notifica con
+
+GestorCanales "1" o-- "0..*" Canal : administra
+GestorCanales ..> Video : crea
+
+Usuario --> GestorCanales : se suscribe mediante
+CreadorContenido --> GestorCanales : publica mediante
+
+note right of Canal
+  Cada canal mantiene su propia
+  lista de seguidores.
+  Solo ellos reciben sus novedades.
+end note
+
+note bottom of GestorCanales
+  Administra los canales mediante
+  su identificador y coordina
+  las suscripciones y publicaciones.
+end note
+
+note bottom of Usuario
+  Implementa ObservadorVideo
+  y recibe las notificaciones
+  de los canales seguidos.
+end note
+
+@enduml
