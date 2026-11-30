@@ -1,0 +1,45 @@
+
+@startuml
+title Ejercicio 1 - Notificador de Clic en Botón de Interfaz
+
+interface OyenteBoton {
+    +alHacerClic(): void
+}
+
+class Boton {
+    -texto: String
+    -oyentes: CopyOnWriteArrayList<OyenteBoton>
+    +Boton(texto: String)
+    +agregarOyente(oyente: OyenteBoton): void
+    +eliminarOyente(oyente: OyenteBoton): void
+    +hacerClic(): void
+}
+
+class VentanaPrincipal {
+    -nombre: String
+    +VentanaPrincipal(nombre: String)
+    +alHacerClic(): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+Boton "1" o-- "0..*" OyenteBoton : notifica
+VentanaPrincipal ..|> OyenteBoton : implementa
+Main ..> Boton : crea y configura
+Main ..> VentanaPrincipal : registra
+Main ..> OyenteBoton : registra lambda
+
+note right of Boton
+  Mantiene la lista de oyentes
+  y notifica a todos cuando
+  se produce un clic.
+end note
+
+note bottom of Main
+  Simula dos clics y elimina
+  un oyente entre ambos.
+end note
+
+@enduml
