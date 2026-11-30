@@ -1,0 +1,92 @@
+
+@startuml SistemaAlertasPrecios
+title Ejercicio 4 - Sistema de Alertas de Precio
+
+interface ObservadorPrecio {
+    +actualizarPrecio(cambio: CambioPrecio): void
+}
+
+interface SujetoPrecio {
+    +registrarObservador(observador: ObservadorPrecio): void
+    +eliminarObservador(observador: ObservadorPrecio): void
+    +notificarObservadores(cambio: CambioPrecio): void
+}
+
+class CambioPrecio {
+    +idProducto: String
+    +nombreProducto: String
+    +precioAnterior: BigDecimal
+    +precioNuevo: BigDecimal
+    +porcentajeRebaja: BigDecimal
+}
+
+class Producto {
+    -id: String
+    -nombre: String
+    -precio: BigDecimal
+    -observadores: CopyOnWriteArrayList<ObservadorPrecio>
+    +getId(): String
+    +getNombre(): String
+    +getPrecio(): BigDecimal
+    +registrarObservador(observador: ObservadorPrecio): void
+    +eliminarObservador(observador: ObservadorPrecio): void
+    +notificarObservadores(cambio: CambioPrecio): void
+    ~actualizarPrecio(nuevoPrecio: BigDecimal): void
+}
+
+class CatalogoProductos {
+    -productos: ConcurrentHashMap<String, Producto>
+    +agregarProducto(producto: Producto): void
+    +registrarObservador(idProducto: String, observador: ObservadorPrecio): void
+    +eliminarObservador(idProducto: String, observador: ObservadorPrecio): void
+    +actualizarPrecio(idProducto: String, nuevoPrecio: BigDecimal): void
+    +mostrarProductos(): void
+    -buscarProducto(idProducto: String): Producto
+}
+
+class NotificadorCorreo {
+    -correoUsuario: String
+    +actualizarPrecio(cambio: CambioPrecio): void
+}
+
+class PanelNotificacionesWeb {
+    -usuario: String
+    +actualizarPrecio(cambio: CambioPrecio): void
+}
+
+class Main {
+    +main(args: String[]): void
+}
+
+SujetoPrecio <|.. Producto
+ObservadorPrecio <|.. NotificadorCorreo
+ObservadorPrecio <|.. PanelNotificacionesWeb
+
+CatalogoProductos "1" o-- "0..*" Producto : administra
+Producto "1" o-- "0..*" ObservadorPrecio : observadores
+Producto ..> CambioPrecio : genera
+NotificadorCorreo ..> CambioPrecio : recibe
+PanelNotificacionesWeb ..> CambioPrecio : recibe
+
+Main ..> CatalogoProductos : utiliza
+Main ..> NotificadorCorreo : crea
+Main ..> PanelNotificacionesWeb : crea
+
+note right of Producto
+  Compara el precio anterior
+  con el nuevo precio.
+  Solo notifica cuando disminuye.
+  Calcula el porcentaje de rebaja.
+end note
+
+note bottom of CatalogoProductos
+  Centraliza las operaciones
+  de actualización del catálogo.
+end note
+
+note bottom of CambioPrecio
+  Objeto inmutable que transporta
+  los datos del cambio de precio.
+end note
+
+@enduml
